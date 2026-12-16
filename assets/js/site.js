@@ -3,12 +3,15 @@
 (function () {
   'use strict';
 
-  // Expand / collapse project rows
+  // Expand / collapse project rows. The whole header is clickable; the title is the
+  // keyboard-focusable button, and links inside the header open normally.
   document.querySelectorAll('.row-head').forEach(function (head) {
-    head.addEventListener('click', function () {
+    var btn = head.querySelector('.row-title');
+    head.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
       var row = head.closest('.row');
-      var open = head.getAttribute('aria-expanded') === 'true';
-      head.setAttribute('aria-expanded', String(!open));
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
       row.classList.toggle('is-open', !open);
       if (open) {
         var v = row.querySelector('video');
@@ -23,7 +26,7 @@
     if (!id) return;
     var row = document.getElementById(id);
     if (row && row.classList.contains('row') && !row.classList.contains('is-open')) {
-      row.querySelector('.row-head').click();
+      row.querySelector('.row-title').click();
     }
   }
   window.addEventListener('hashchange', openFromHash);

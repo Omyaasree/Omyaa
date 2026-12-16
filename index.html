@@ -96,10 +96,10 @@
       <ol class="rows" role="list">
 
         <li class="row" data-skills="python tensorflow swift" id="parasiteid">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-parasiteid">
+          <div class="row-head">
             <span class="row-year">2026</span>
             <span class="row-main">
-              <span class="row-title">ParasiteID</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-parasiteid">ParasiteID</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/ParasiteID" target="_blank" rel="noopener">Code</a></span>
               <span class="row-sum">An iOS app that screens close-up hair photos for head-lice eggs, with the model running on the phone.</span>
             </span>
             <span class="row-fig">
@@ -110,9 +110,13 @@
               </span>
             </span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-parasiteid" role="region" aria-label="ParasiteID details">
-            <div class="row-inner">
+            <div class="row-inner row-inner-media">
+              <figure class="media doc">
+                <a href="assets/docs/parasiteid-final-presentation.pdf" target="_blank" rel="noopener"><img src="assets/img/parasiteid-slides.jpg" alt="Title slide of the ParasiteID final presentation" width="1280" height="720" loading="lazy"></a>
+                <figcaption>Final presentation, 23 slides. Open the PDF.</figcaption>
+              </figure>
               <div class="detail">
                 <p class="detail-context">CS 490 senior team project for a real sponsor, Parasite ID LLC. Team of four. I owned the repository and led data, model conversion and integration.</p>
                 <ul>
@@ -128,21 +132,23 @@
                 <p>Python, TensorFlow / Keras, coremltools, Swift, SwiftUI, Core ML, GitHub Actions</p>
                 <h3>Links</h3>
                 <p><a href="https://github.com/Omyaasree/ParasiteID" target="_blank" rel="noopener">Code on GitHub</a></p>
+                <h3>Documents</h3>
+                <p><a href="assets/docs/parasiteid-final-presentation.pdf" target="_blank" rel="noopener">Final presentation (PDF)</a><br><a href="assets/docs/parasiteid-poster.html" target="_blank" rel="noopener">Project poster</a></p>
               </aside>
             </div>
           </div>
         </li>
 
         <li class="row" data-skills="python gnn swift java" id="ontology">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-ontology">
+          <div class="row-head">
             <span class="row-year">2026</span>
             <span class="row-main">
-              <span class="row-title">Code-to-ontology alignment at Mphasis</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-ontology">Code-to-ontology alignment at Mphasis</button></span>
               <span class="row-sum">A pipeline that maps source-code knowledge graphs to business-domain ontologies by predicting the links nobody wrote down.</span>
             </span>
             <span class="row-fig"><span class="fact">GNN and TransE link prediction over unindexed schemas</span></span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-ontology" role="region" aria-label="Mphasis pipeline details">
             <div class="row-inner">
               <div class="detail">
@@ -164,45 +170,92 @@
         </li>
 
         <li class="row" data-skills="python pytorch sklearn transformers" id="sentiment">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-sentiment">
+          <div class="row-head">
             <span class="row-year">2026</span>
             <span class="row-main">
-              <span class="row-title">Sentimentally Unstable</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-sentiment">Sentimentally Unstable</button></span>
               <span class="row-sum">Emotion and writing-style classifiers, plus a rewriter that shifts a sentence toward a target emotion with minimal edits.</span>
             </span>
             <span class="row-fig">
-              <span class="shift" aria-label="Rewriter hit the target emotion 17 percent of the time before and 88 percent after">
-                <span class="shift-k">Rewrites that hit the target emotion</span>
-                <span class="shift-t"><span class="shift-a" style="--v:17"></span><span class="shift-b" style="--v:88"></span></span>
-                <span class="shift-v"><span>17%</span><span>88%</span></span>
+              <span class="shift" aria-label="Emotion macro-F1 was 0.730 for the TF-IDF baseline and 0.781 for fine-tuned DistilBERT">
+                <span class="shift-k">Emotion macro-F1, TF-IDF baseline vs. DistilBERT</span>
+                <span class="shift-t"><span class="shift-a" style="--v:73"></span><span class="shift-b" style="--v:78.1"></span></span>
+                <span class="shift-v"><span>0.730</span><span>0.781</span></span>
               </span>
             </span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-sentiment" role="region" aria-label="Sentimentally Unstable details">
-            <div class="row-inner">
+            <div class="row-inner row-inner-media">
+              <figure class="media doc">
+                <a href="assets/docs/sentimentally-unstable-slides.pdf" target="_blank" rel="noopener"><img src="assets/img/sentiment-slides.jpg" alt="Classifier results slide comparing DistilBERT with TF-IDF baselines" width="1280" height="720" loading="lazy"></a>
+                <figcaption>Final presentation, 20 slides. Open the PDF.</figcaption>
+              </figure>
               <div class="detail">
                 <p class="detail-context">CS 467 Natural Language Processing, team of two.</p>
                 <ul>
                   <li>Prepared about 58,000 GoEmotions comments and 580,000 author-labeled Reddit comments. Split the style data by author, capped each author at 50 comments and dropped the subreddit field so labels couldn't leak.</li>
                   <li>Fine-tuned DistilBERT: the emotion model reached macro-F1 0.781 against 0.730 for a TF-IDF baseline, with an expected calibration error of 0.023.</li>
-                  <li>Tuned per-class thresholds and added a "cannot be determined" band for style, which raised accuracy from 0.685 to 0.731 while still answering 75% of inputs.</li>
-                  <li>Audited the rewriter by hand and found that the style rewriter hit its target by inserting stereotyped words. Its real success rate was about 15%, not the 50% the metric showed, and we reported that as a finding.</li>
+                  <li>Added a "cannot be determined" band to the style classifier, which raised balanced accuracy from 0.685 to 0.731 on the inputs it does answer.</li>
+                  <li>Built a rewriter that generates candidates with FLAN-T5 and reranks them with the classifiers. On 200 held-out sentences it reached the target emotion 32% of the time, with about five word edits and 0.87 similarity to the original.</li>
+                  <li>Reviewed rewrites by hand. The style rewriter only reached its target through large rewrites that lost the original meaning, so we reported it as not reliable instead of counting it as a result.</li>
                 </ul>
               </div>
               <aside class="meta">
                 <h3>Tools</h3>
-                <p>Python, PyTorch, Hugging Face Transformers, scikit-learn, pandas</p>
+                <p>Python, PyTorch, Hugging Face Transformers, FLAN-T5, scikit-learn, pandas</p>
+                <h3>Documents</h3>
+                <p><a href="assets/docs/sentimentally-unstable-slides.pdf" target="_blank" rel="noopener">Final presentation (PDF)</a></p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="python pytorch" id="desi">
+          <div class="row-head">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-desi">Foundation model for galaxy spectra</button></span>
+              <span class="row-sum">A transformer that learns to read raw galaxy spectra from the DESI survey, predicting each galaxy's redshift and filling in missing parts of its spectrum.</span>
+            </span>
+            <span class="row-fig">
+              <span class="bars" aria-label="Median redshift error, lower is better: 0.234 for a simple baseline and 0.030 for the 85 million parameter model">
+                <span class="bars-k">Median redshift error (lower is better)</span>
+                <span class="bar"><span class="bar-k">Baseline</span><span class="bar-t"><span style="--v:100"></span></span><span class="bar-v">0.234</span></span>
+                <span class="bar"><span class="bar-k">85M model</span><span class="bar-t"><span style="--v:12.9"></span></span><span class="bar-v">0.030</span></span>
+              </span>
+            </span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </div>
+          <div class="row-body" id="d-desi" role="region" aria-label="Galaxy spectra foundation model details">
+            <div class="row-inner row-inner-media">
+              <figure class="media doc">
+                <img src="assets/img/desi-redshift.jpg" alt="Predicted versus true redshift for the validation set, with points clustered along the diagonal, and a histogram of errors centered on zero" width="1280" height="530" loading="lazy">
+                <figcaption>Validation results for the 85M model: predicted vs. true redshift, and the spread of errors.</figcaption>
+              </figure>
+              <div class="detail">
+                <p class="detail-context">Final project for PHYS 303 Deep Learning and Bayesian Learning. Solo project.</p>
+                <ul>
+                  <li>Streamed 376,662 spectra from the DESI Early Data Release and kept the 30,000 galaxies that passed quality cuts, each with 7,081 flux values between 3,600 and 9,800 Å.</li>
+                  <li>Turned each spectrum into 273 tokens with a learned convolutional patch encoder, then trained a transformer encoder to rebuild randomly masked patches.</li>
+                  <li>Redesigned how the model handles redshift, the main weakness of the AION-1 model the project critiques: the redshift token is always hidden, so the model can never copy it, and its prediction head trains together with reconstruction.</li>
+                  <li>Picked the redshift loss weight by ablation on a 4.8M-parameter model trained on a laptop, then scaled the same design to 85M and 302M parameters on Colab A100 GPUs.</li>
+                  <li>The 85M model's median redshift error was 0.030, 7.8 times lower than predicting the average redshift for every galaxy.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Python, PyTorch, Hugging Face Datasets, mixed-precision training, Google Colab</p>
               </aside>
             </div>
           </div>
         </li>
 
         <li class="row" data-skills="python sklearn" id="cinematch">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-cinematch">
+          <div class="row-head">
             <span class="row-year">2025</span>
             <span class="row-main">
-              <span class="row-title">CineMatch</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-cinematch">CineMatch</button></span>
               <span class="row-sum">A swipe-based movie recommender over a 722,317-film catalog, evaluated against real viewers' ratings.</span>
             </span>
             <span class="row-fig">
@@ -213,9 +266,13 @@
               </span>
             </span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-cinematch" role="region" aria-label="CineMatch details">
-            <div class="row-inner">
+            <div class="row-inner row-inner-media">
+              <figure class="media doc">
+                <a href="assets/docs/cinematch-paper.pdf" target="_blank" rel="noopener"><img src="assets/img/cinematch-paper.jpg" alt="First page of the CineMatch paper, Predicting Movie Recommendations Based on User Data, with its abstract" width="1100" height="778" loading="lazy"></a>
+                <figcaption>Research paper, 13 pages, written in LaTeX. Open the PDF.</figcaption>
+              </figure>
               <div class="detail">
                 <p class="detail-context">CS 463 Foundations of Machine Learning, team of five.</p>
                 <ul>
@@ -228,21 +285,23 @@
               <aside class="meta">
                 <h3>Tools</h3>
                 <p>Python, pandas, NumPy, SciPy, scikit-learn, XGBoost</p>
+                <h3>Documents</h3>
+                <p><a href="assets/docs/cinematch-paper.pdf" target="_blank" rel="noopener">Research paper (PDF)</a><br><a href="assets/docs/cinematch-slides.pdf" target="_blank" rel="noopener">Presentation slides (PDF)</a></p>
               </aside>
             </div>
           </div>
         </li>
 
         <li class="row" data-skills="riscv logic" id="riscv-cpu">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-riscv-cpu">
+          <div class="row-head">
             <span class="row-year">2025</span>
             <span class="row-main">
-              <span class="row-title">64-bit RISC-V processor</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-riscv-cpu">64-bit RISC-V processor</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/Assembly-RISC-V-/tree/main/project06-Omyaasree-main" target="_blank" rel="noopener">Code</a></span>
               <span class="row-sum">A single-cycle processor designed gate by gate, later extended to a pipeline with forwarding and branch prediction.</span>
             </span>
             <span class="row-fig"><span class="fact">Arithmetic, branch, jump and 8, 32 and 64-bit load/store</span></span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-riscv-cpu" role="region" aria-label="RISC-V processor details">
             <div class="row-inner row-inner-media">
               <video class="media" controls preload="none" poster="assets/img/riscv-poster.jpg" playsinline>
@@ -261,21 +320,23 @@
                 <p>Digital logic simulator, RISC-V assembly</p>
                 <h3>Links</h3>
                 <p><a href="https://github.com/Omyaasree/Assembly-RISC-V-/tree/main/project06-Omyaasree-main" target="_blank" rel="noopener">Circuit files on GitHub</a></p>
+                <h3>Documents</h3>
+                <p><a href="assets/docs/riscv-instruction-decoder.pdf" target="_blank" rel="noopener">Instruction decoder control table (PDF)</a></p>
               </aside>
             </div>
           </div>
         </li>
 
         <li class="row" data-skills="c riscv" id="emulator">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-emulator">
+          <div class="row-head">
             <span class="row-year">2025</span>
             <span class="row-main">
-              <span class="row-title">RISC-V emulator and cache simulator</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-emulator">RISC-V emulator and cache simulator</button></span>
               <span class="row-sum">An emulator in C that runs RISC-V programs and reports cache hit and miss rates.</span>
             </span>
             <span class="row-fig"><span class="fact">Direct-mapped and set-associative caches</span></span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-emulator" role="region" aria-label="Emulator details">
             <div class="row-inner">
               <div class="detail">
@@ -294,16 +355,44 @@
           </div>
         </li>
 
+        <li class="row" data-skills="c" id="mancala">
+          <div class="row-head">
+            <span class="row-year">2025</span>
+            <span class="row-main">
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-mancala">Networked Mancala in C</button></span>
+              <span class="row-sum">A Mancala game that grew from two players at one terminal into a computer opponent that played other students' programs over TCP.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Rule-based opponent, length-prefixed TCP protocol</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </div>
+          <div class="row-body" id="d-mancala" role="region" aria-label="Mancala details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">CS 221 C and Systems Programming, built in three stages over the semester.</p>
+                <ul>
+                  <li>Wrote a text version of the game for two people, with move validation, captures, bonus turns and end-of-game scoring.</li>
+                  <li>Added a computer opponent that chooses moves in priority order: steal seeds, earn a bonus turn, fill the opponent's empty pits to block their steals, then defend or play its largest pit.</li>
+                  <li>Turned it into a TCP client for a class tournament: it logs in, keeps the board in sync from the opponent's moves, and sends its own moves using a length-prefixed message protocol.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>C, POSIX sockets, Make, Linux</p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
         <li class="row" data-skills="js three sql" id="home-planner">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-home-planner">
+          <div class="row-head">
             <span class="row-year">2026</span>
             <span class="row-main">
-              <span class="row-title">3D home planner</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-home-planner">3D home planner</button></span>
               <span class="row-sum">A browser app for laying out a home in 3D, furnishing it at real sizes and walking through it.</span>
             </span>
             <span class="row-fig"><span class="fact">Multiple storeys, sun simulation, walk-through mode</span></span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-home-planner" role="region" aria-label="Home planner details">
             <div class="row-inner row-inner-media">
               <img class="media" src="assets/img/home-planner.jpg" alt="The home planner showing a three-bedroom flat in 3D, with labeled rooms and furniture" width="640" height="400" loading="lazy">
@@ -325,15 +414,15 @@
         </li>
 
         <li class="row" data-skills="js" id="budget">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-budget">
+          <div class="row-head">
             <span class="row-year">2026</span>
             <span class="row-main">
-              <span class="row-title">Statement Budget</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-budget">Statement Budget</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/BrokeAgain" target="_blank" rel="noopener">Code</a></span>
               <span class="row-sum">Drop in bank and credit card statement PDFs and get your spending sorted into categories, without anything leaving your browser.</span>
             </span>
             <span class="row-fig"><span class="fact">Parses statements entirely client-side</span></span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-budget" role="region" aria-label="Statement Budget details">
             <div class="row-inner">
               <div class="detail">
@@ -348,22 +437,22 @@
                 <h3>Tools</h3>
                 <p>JavaScript, pdf.js, Chart.js, Node test runner</p>
                 <h3>Links</h3>
-                <p><a href="https://brokeagain-gules.vercel.app" target="_blank" rel="noopener">Try it live</a><br><a href="https://github.com/Omyaasree/BrokeAgain" target="_blank" rel="noopener">Code on GitHub</a></p>
+                <p><a href="https://github.com/Omyaasree/BrokeAgain" target="_blank" rel="noopener">Code on GitHub</a></p>
               </aside>
             </div>
           </div>
         </li>
 
         <li class="row" data-skills="js react" id="kiki">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-kiki">
+          <div class="row-head">
             <span class="row-year">2025</span>
             <span class="row-main">
-              <span class="row-title">Kiki's Connect</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-kiki">Kiki's Connect</button><a class="chip-link chip-live" href="https://kiki-user.vercel.app/" target="_blank" rel="noopener">Live site</a></span>
               <span class="row-sum">An emergency-contact tool that shares a person's contacts instantly through a QR code or vCard.</span>
             </span>
             <span class="row-fig"><span class="fact">Most Impactful Project, DonsHack 2025</span></span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-kiki" role="region" aria-label="Kiki's Connect details">
             <div class="row-inner">
               <div class="detail">
@@ -384,15 +473,15 @@
         </li>
 
         <li class="row" data-skills="rust sql" id="rust">
-          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-rust">
+          <div class="row-head">
             <span class="row-year">2026</span>
             <span class="row-main">
-              <span class="row-title">Networked Rust applications</span>
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-rust">Networked Rust applications</button></span>
               <span class="row-sum">A client–server multiplayer game and a bookmarks web app backed by SQL.</span>
             </span>
             <span class="row-fig"><span class="fact">Server-authoritative game state replication</span></span>
             <span class="row-tog" aria-hidden="true"></span>
-          </button>
+          </div>
           <div class="row-body" id="d-rust" role="region" aria-label="Rust applications details">
             <div class="row-inner">
               <div class="detail">
@@ -476,7 +565,7 @@
       <div class="about-text">
         <h2 id="about-h">About</h2>
         <p>I'm a computer science senior at USF in the honors program, with a concentration in artificial intelligence. I like work where the answer can be checked: a converted model that matches its source to the third decimal, a recommender scored against real people's ratings, a processor that passes its test programs.</p>
-        <p>When a metric looks better than the work, I'd rather say so. In my NLP project the numbers said the rewriter succeeded half the time; reading the outputs showed it was closer to 15%, and that became part of the write-up.</p>
+        <p>When a metric looks better than the work, I'd rather say so. In my NLP project the style rewriter sometimes hit its target, but reading the outputs showed it got there by rewriting the whole sentence, so we reported it as not reliable.</p>
         <p>I'm a U.S. citizen and don't need sponsorship.</p>
       </div>
       <dl class="facts">

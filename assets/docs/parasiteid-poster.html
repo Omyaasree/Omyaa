@@ -1,0 +1,589 @@
+<title>ParasiteID Poster</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: USF academic poster — green banner, then three stacked column tracks that collapse to one on phones */
+:root{
+  --paper:#ffffff;
+  --sheet:#f4f7f4;
+  --ink:#16201c;
+  --ink-soft:#4e5f57;
+  --ink-faint:#74857c;
+  --rule:#d2ded7;
+  --band:#dbe8d9;
+  --band-ink:#0c3a28;
+  --green:#00513a;
+  --green-deep:#003a29;
+  --green-mid:#0d6b4c;
+  --gold:#f5b324;
+  --teal:#2b9fae;
+  --ring:#5fa832;
+  --chip:#eef3ee;
+  --tile:#f0f5ef;
+  --shadow:0 1px 2px rgba(10,40,28,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10150f;
+    --sheet:#161c17;
+    --ink:#e7efe8;
+    --ink-soft:#a3b5a9;
+    --ink-faint:#80958a;
+    --rule:#2a352d;
+    --band:#1c2d23;
+    --band-ink:#a9dcc0;
+    --green:#0a3f2d;
+    --green-deep:#07301f;
+    --green-mid:#1d8460;
+    --chip:#1a221b;
+    --tile:#19211a;
+    --shadow:0 1px 2px rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10150f;
+  --sheet:#161c17;
+  --ink:#e7efe8;
+  --ink-soft:#a3b5a9;
+  --ink-faint:#80958a;
+  --rule:#2a352d;
+  --band:#1c2d23;
+  --band-ink:#a9dcc0;
+  --green:#0a3f2d;
+  --green-deep:#07301f;
+  --green-mid:#1d8460;
+  --chip:#1a221b;
+  --tile:#19211a;
+  --shadow:0 1px 2px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  font-size:13.5px;
+  line-height:1.5;
+  margin:0;
+}
+.wrap{max-width:1480px;margin:0 auto}
+
+/* ---------- banner ---------- */
+.banner{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.banner-inner{
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px));
+  padding-block:22px 18px;
+  max-width:1480px;margin:0 auto;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.mark{
+  width:56px;height:56px;border-radius:50%;flex:none;
+  background:#dfe9f5;display:grid;place-items:center;
+}
+.titles{flex:1 1 320px;min-width:0}
+h1{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:clamp(28px,4.6vw,46px);
+  font-weight:600;letter-spacing:-.02em;line-height:1.03;
+  margin:0;text-wrap:balance;
+}
+.credits{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:clamp(13px,1.6vw,20px);
+  font-weight:400;color:#cfe3d6;margin-top:6px;
+}
+.credits b{font-weight:600;color:#fff}
+.usf{display:flex;align-items:center;gap:12px;flex:none}
+.usf-word{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:clamp(11px,1.2vw,15px);font-weight:600;
+  letter-spacing:.1em;line-height:1.25;text-transform:uppercase;color:#fff;
+}
+.dashrule{height:0;border-top:2px dashed rgba(255,255,255,.45);margin:0}
+
+/* ---------- poster body ---------- */
+.poster{
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:22px 40px;
+  display:grid;gap:22px;
+  grid-template-columns:1fr;
+}
+@media(min-width:900px){ .poster{grid-template-columns:1fr 1fr;gap:20px} }
+@media(min-width:1240px){ .poster{grid-template-columns:1.02fr 1.28fr 1fr} }
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+h2{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:17px;font-weight:600;color:var(--band-ink);
+  background:var(--band);margin:0 0 10px;padding:7px 12px;text-align:center;
+  border-radius:3px;letter-spacing:.01em;
+}
+h3{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:13.5px;font-weight:600;margin:0 0 2px;color:var(--ink);
+}
+p{margin:0 0 9px}
+section>p:last-child,.body>p:last-child{margin-bottom:0}
+.body{display:flex;flex-direction:column;gap:10px}
+.body p{margin:0}
+.lead{
+  border:2px solid var(--green-mid);border-radius:4px;
+  padding:12px 14px;background:var(--sheet);
+}
+.small{font-size:12px;color:var(--ink-soft)}
+.caption{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:11.5px;color:var(--ink-faint);margin-top:8px;line-height:1.45;
+}
+.sans{font-family:"IBM Plex Sans",system-ui,sans-serif}
+
+/* ---------- feature rows ---------- */
+.feature{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:stretch;margin-bottom:12px}
+.feature:last-child{margin-bottom:0}
+.ftag{
+  background:var(--green-mid);color:#fff;border-radius:3px;
+  display:grid;place-items:center;text-align:center;padding:10px 6px;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px;font-weight:600;
+}
+.feature:nth-child(2) .ftag{background:#14795a}
+.feature:nth-child(3) .ftag{background:#1b8666}
+.feature:nth-child(4) .ftag{background:#229372}
+.feature p{font-size:12.5px}
+
+/* ---------- metrics ---------- */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.tile{background:var(--tile);border:1px solid var(--rule);border-radius:4px;padding:10px 12px}
+.tile .n{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:24px;font-weight:600;line-height:1.1;color:var(--green-mid);
+  font-variant-numeric:tabular-nums;
+}
+.tile .l{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11px;color:var(--ink-soft);margin-top:3px;line-height:1.3}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11.5px}
+th,td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--ink-soft);border-bottom:1.5px solid var(--ink-faint)}
+tbody tr.hl td{background:var(--tile);font-weight:600}
+tbody tr.dim td{color:var(--ink-faint)}
+.note{
+  border-left:3px solid var(--gold);background:var(--sheet);
+  padding:9px 11px;font-size:12px;margin-top:12px;border-radius:0 3px 3px 0;
+}
+
+/* ---------- tools ---------- */
+.toolrow{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.toolrow:last-child{margin-bottom:0}
+.toollab{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11px;font-weight:600;
+  color:var(--ink-soft);text-transform:uppercase;letter-spacing:.07em;padding-top:5px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11.5px;
+  background:var(--chip);border:1px solid var(--rule);border-radius:3px;
+  padding:3px 8px;color:var(--ink);white-space:nowrap;
+}
+
+/* ---------- screens ---------- */
+.screens{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.screens svg{width:100%;max-width:190px;height:auto;filter:var(--shadow)}
+.arch{width:100%;height:auto;max-width:100%}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:5px}
+li:last-child{margin-bottom:0}
+footer{
+  border-top:1px solid var(--rule);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:14px 26px;
+  font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:11.5px;color:var(--ink-faint);
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
+}
+</style>
+
+<header class="banner">
+  <div class="banner-inner">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="38" height="38" role="img" aria-label="">
+        <ellipse cx="20" cy="19" rx="8.5" ry="11.5" fill="#ffffff"/>
+        <ellipse cx="20" cy="15" rx="5.4" ry="7" fill="#c9d9ea"/>
+        <path d="M6 30 Q20 24 34 30" stroke="#2f5d8a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M6 34 Q20 28 34 34" stroke="#2f5d8a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <h1>ParasiteID</h1>
+      <div class="credits">Sponsor: <b>Bob Gold, Parasite ID LLC</b> &middot; Team: <b>Sarah Ma, Omyaasree Balaji, Jack McSherry, Kyle Oliver Reyes</b></div>
+    </div>
+    <div class="usf">
+      <svg viewBox="0 0 64 64" width="52" height="52" role="img" aria-label="University crest mark">
+        <rect x="2" y="2" width="60" height="60" fill="none" stroke="#f5b324" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <path d="M32 14 L38 26 L50 32 L38 38 L32 50 L26 38 L14 32 L26 26 Z" fill="#f5b324"/>
+        <circle cx="32" cy="32" r="5" fill="#00513a"/>
+      </svg>
+      <div class="usf-word">University of<br>San Francisco</div>
+    </div>
+  </div>
+  <hr class="dashrule">
+</header>
+
+<div class="wrap">
+<div class="poster">
+
+  <!-- ================= COLUMN 1 ================= -->
+  <div class="col">
+
+    <section>
+      <h2>Introduction</h2>
+      <div class="lead">
+        <p><b>ParasiteID</b> is a mobile screening aid for head lice. The user photographs a close-up of hair, scalp, or a lice comb, and a neural network running entirely on the phone reports whether the image looks like <b>nits</b> (head-lice eggs) or not.</p>
+        <p style="margin-bottom:0">Head lice affect roughly 12 million people a year in the United States and are misdiagnosed about 42&nbsp;% of the time. Nits are ovals about 0.8&nbsp;mm long and 0.3&nbsp;mm wide, routinely mistaken for dandruff and scalp flakes. ParasiteID offers a second opinion in seconds, without sending the photo anywhere. It is a screening aid, not a medical diagnosis.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Machine Learning</h2>
+      <div class="body">
+        <p><b>Dataset.</b> No dataset was provided, and comb-specific images are rare online. We assembled <b>2,766 images</b> from stakeholder photographs, medical reference sites, and public sets, then labelled them into two classes: <i>nits</i> (998 images) and <i>other</i> (897 dandruff, 770 healthy scalp, 5 lice). Video and GIF sources were split into individual frames.</p>
+
+        <p><b>Preprocessing.</b> Source images ranged from 200&times;200 to 1080&times;1920. Every image was letterboxed to <b>224&times;224</b> with black padding using Pillow's <span class="sans">ImageOps.pad</span>, which preserves aspect ratio rather than stretching a nit into an unfamiliar shape. EXIF orientation is normalised and output is RGB JPEG at quality 95.</p>
+
+        <p><b>Transfer learning.</b> We compared <b>EfficientNetB0</b> and <b>MobileNetV3Large</b>, both initialised with ImageNet weights, under an identical stratified <b>70/15/15</b> split so the comparison is fair. The shared head is GlobalAveragePooling &rarr; Dropout(0.3) &rarr; Dense(1, sigmoid); the single output is the probability that the image contains nits. Training runs in two phases: frozen backbone, then fine-tuning of the top layers. EfficientNetB0 won.</p>
+
+        <p><b>Class imbalance and augmentation.</b> The negative class outnumbers the positive, so training uses balanced class weights. Augmentation is deliberately conservative &mdash; horizontal flip, &plusmn;5&nbsp;% rotation, 10&nbsp;% zoom, 10&nbsp;% contrast &mdash; because aggressive colour or shape distortion destroys exactly the cue that separates a nit from a flake.</p>
+
+        <p><b>Held-out evaluation.</b> A set of <b>96 comb frames</b> was excluded from training entirely and kept as an out-of-distribution test, matching how the app will actually be used. Negatives for that test are drawn from the held-out split and filtered against every training image by perceptual hash, so no near-duplicate can inflate the score. The image index also deduplicates by SHA-256.</p>
+
+        <p><b>Lottery-ticket pruning.</b> We ran iterative magnitude pruning with weight rewinding across sparsities from 10&nbsp;% to 80&nbsp;%, stopping when validation F1 fell more than 0.01 below the unpruned baseline. Test and comb metrics were computed afterwards and never used for stopping. A ticket at <b>60&nbsp;% sparsity</b> matched or beat the full network on every measured axis. Random initialisation collapsed immediately, which is the result the hypothesis predicts.</p>
+
+        <p><b>Export to Core ML.</b> The chosen Keras model is converted with <span class="sans">coremltools 9.0</span> to an iOS&nbsp;17 ML Program, <b>8&nbsp;MB</b> with float16 weights. The model carries its own rescaling and normalisation layers, so the app passes raw <b>0&ndash;255 RGB</b> pixels and applies none of its own. Converted and original predictions were compared on 191 images: maximum difference <b>0.034</b>, and no prediction changed side of the threshold.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Team Management</h2>
+      <div class="body">
+        <p><b>Jira.</b> Work is tracked on a SCRUM board with one-week sprints. Stories carry the feature-level goal; tasks underneath are sized to a day or two so a stalled task is visible within one standup.</p>
+        <p><b>Notion.</b> Scope, the week-by-week semester plan, and sponsor notes live in a shared Notion workspace, which is where the sponsor's requirements were turned into dated commitments.</p>
+        <p><b>GitHub.</b> The <span class="sans">main</span> branch is protected by a rule requiring pull requests, so nothing reaches it unreviewed. Work is split across branches by concern &mdash; app UI, camera, model training, pruning, model export &mdash; which let the iOS and machine-learning tracks move at different speeds without blocking each other.</p>
+        <p><b>Shared interface.</b> The two tracks agreed early on a single Swift protocol, <span class="sans">ImageDetector</span>, as the contract between them. UI work continued against a mock implementation while the model was still training.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= COLUMN 2 ================= -->
+  <div class="col">
+
+    <section>
+      <h2>UI / UX</h2>
+      <div class="screens">
+        <!-- Scan screen -->
+        <svg viewBox="0 0 190 380" role="img" aria-label="Scan screen: viewfinder, Check for nits heading, Take a photo and Choose a close-up photo buttons, and a screening aid disclaimer">
+          <rect x="1" y="1" width="188" height="378" rx="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.5"/>
+          <rect x="6" y="6" width="178" height="368" rx="16" fill="var(--sheet)"/>
+          <text x="95" y="28" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" font-weight="600" fill="var(--ink)">ParasiteID</text>
+          <line x1="12" y1="36" x2="178" y2="36" stroke="var(--rule)" stroke-width="1"/>
+          <g transform="translate(95,96)">
+            <path d="M-20-20 h-8 v8 M20-20 h8 v8 M-20 20 h-8 v-8 M20 20 h8 v-8" stroke="var(--teal)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="10" stroke="var(--teal)" stroke-width="2.6" fill="none"/>
+          </g>
+          <text x="95" y="156" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700" fill="var(--ink)">Check for nits</text>
+          <text x="95" y="174" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="var(--ink-soft)">Take or choose a close-up photo</text>
+          <text x="95" y="184" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7.5" fill="var(--ink-soft)">to begin.</text>
+          <rect x="20" y="206" width="150" height="30" rx="8" fill="var(--teal)"/>
+          <text x="95" y="225" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" font-weight="600" fill="#ffffff">Take a photo</text>
+          <rect x="20" y="244" width="150" height="30" rx="8" fill="none" stroke="var(--teal)" stroke-width="1.4"/>
+          <text x="95" y="263" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9" font-weight="600" fill="var(--teal)">Choose a close-up photo</text>
+          <text x="95" y="344" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="var(--ink-faint)">This tool is a screening aid,</text>
+          <text x="95" y="354" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="var(--ink-faint)">not a medical diagnosis.</text>
+        </svg>
+
+        <!-- Camera screen -->
+        <svg viewBox="0 0 190 380" role="img" aria-label="Camera screen: live preview with a shutter button and a close control">
+          <rect x="1" y="1" width="188" height="378" rx="20" fill="#0c0f0d" stroke="var(--rule)" stroke-width="1.5"/>
+          <rect x="6" y="6" width="178" height="368" rx="16" fill="#15181600"/>
+          <g opacity="0.85">
+            <rect x="6" y="40" width="178" height="250" fill="#1d2420"/>
+            <path d="M20 300 Q95 250 170 300" stroke="#3c4a42" stroke-width="3" fill="none"/>
+            <g stroke="#55665c" stroke-width="2.2">
+              <path d="M34 120 C60 160 60 220 40 268"/>
+              <path d="M62 112 C86 158 86 222 70 272"/>
+              <path d="M92 108 C112 158 112 224 100 274"/>
+              <path d="M122 112 C142 160 142 222 130 270"/>
+              <path d="M150 120 C166 162 166 218 156 266"/>
+            </g>
+            <g fill="#e6e9c8" stroke="#b9bf8e" stroke-width="0.8">
+              <ellipse cx="57" cy="168" rx="4.4" ry="6.6" transform="rotate(18 57 168)"/>
+              <ellipse cx="96" cy="196" rx="4.6" ry="7" transform="rotate(-10 96 196)"/>
+              <ellipse cx="131" cy="162" rx="4.2" ry="6.4" transform="rotate(26 131 162)"/>
+              <ellipse cx="78" cy="238" rx="4" ry="6" transform="rotate(5 78 238)"/>
+            </g>
+          </g>
+          <circle cx="95" cy="330" r="19" fill="none" stroke="#ffffff" stroke-width="2.6"/>
+          <circle cx="95" cy="330" r="14" fill="#ffffff"/>
+          <circle cx="166" cy="26" r="9" fill="rgba(0,0,0,.55)"/>
+          <path d="M162 22 l8 8 M170 22 l-8 8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          <text x="95" y="312" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="7" fill="#c9d4cd">Hold steady, 10&ndash;15 cm away</text>
+        </svg>
+
+        <!-- Result screen -->
+        <svg viewBox="0 0 190 380" role="img" aria-label="Result screen: a confidence ring reading 92 percent chance of nits, save and share buttons, and about this result text">
+          <rect x="1" y="1" width="188" height="378" rx="20" fill="var(--paper)" stroke="var(--rule)" stroke-width="1.5"/>
+          <rect x="6" y="6" width="178" height="368" rx="16" fill="var(--sheet)"/>
+          <circle cx="26" cy="28" r="11" fill="var(--ink)"/>
+          <path d="M29 23 l-5 5 l5 5" stroke="var(--paper)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="95" cy="116" r="44" fill="none" stroke="var(--rule)" stroke-width="11"/>
+          <circle cx="95" cy="116" r="44" fill="none" stroke="var(--ring)" stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="254 277" transform="rotate(-90 95 116)"/>
+          <text x="95" y="126" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="27" font-weight="700" fill="var(--ink)">92%</text>
+          <text x="95" y="182" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="var(--ink)">chance of nits.</text>
+          <circle cx="68" cy="214" r="15" fill="var(--ink)"/>
+          <path d="M68 207 v9 M64 212 l4 4 l4-4 M61 221 h14" stroke="var(--paper)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="122" cy="214" r="15" fill="var(--ink)"/>
+          <path d="M122 221 v-9 M118 216 l4-4 l4 4 M115 222 h14" stroke="var(--paper)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="20" y1="242" x2="170" y2="242" stroke="var(--rule)" stroke-width="1"/>
+          <text x="20" y="258" font-family="IBM Plex Sans, sans-serif" font-size="8" font-weight="700" fill="var(--ink-soft)">About this result</text>
+          <rect x="20" y="264" width="150" height="4" rx="2" fill="var(--rule)"/>
+          <rect x="20" y="272" width="138" height="4" rx="2" fill="var(--rule)"/>
+          <rect x="20" y="280" width="146" height="4" rx="2" fill="var(--rule)"/>
+          <text x="20" y="302" font-family="IBM Plex Sans, sans-serif" font-size="8" font-weight="700" fill="var(--ink-soft)">Treatment</text>
+          <rect x="20" y="308" width="150" height="4" rx="2" fill="var(--rule)"/>
+          <rect x="20" y="316" width="128" height="4" rx="2" fill="var(--rule)"/>
+          <text x="20" y="344" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="var(--ink-faint)">Screening aid only &mdash; not a medical</text>
+          <text x="20" y="353" font-family="IBM Plex Sans, sans-serif" font-size="6.5" fill="var(--ink-faint)">diagnosis. Ask a pharmacist or doctor.</text>
+        </svg>
+      </div>
+      <p class="caption">Three screens carry the whole flow. The scan screen offers the two native ways to supply an image; the camera runs continuous autofocus because the subject sits centimetres from the lens; the result screen leads with the estimate and keeps the non-diagnostic statement in view rather than behind a tap.</p>
+    </section>
+
+    <section>
+      <h2>iOS Application</h2>
+      <div class="body">
+        <p><b>SwiftUI.</b> The interface is built in SwiftUI with a <span class="sans">NavigationStack</span>: a scan screen, a full-screen camera presented as a cover, and a pushed result screen. State lives in one observable <span class="sans">ScanViewModel</span> that owns the selected image, the scanning flag, the status message, and the result, so the views stay declarative.</p>
+
+        <p><b>AVFoundation camera.</b> A dedicated <span class="sans">CameraService</span> owns the capture session on its own serial queue and publishes state to the main actor as one of five cases: idle, running, denied, unavailable, or failed. Each has a real screen behind it, including a message that names the Simulator, so a missing camera reads as an explanation rather than a frozen preview.</p>
+
+        <p><b>Core ML and Vision.</b> Inference runs through a <span class="sans">VNCoreMLRequest</span> against the bundled <span class="sans">ParasiteNits.mlpackage</span>. Preprocessing matches training exactly &mdash; 224&times;224, RGB, raw 0&ndash;255 values &mdash; and the photo's orientation is passed to Vision, since a camera photo is frequently stored rotated.</p>
+
+        <p><b>One seam.</b> Everything the model does sits behind a one-method protocol: <span class="sans">detect(imageData:) async throws -&gt; DetectionResult</span>. A mock implementation returning a fixed score let the entire interface be built and reviewed before the model existed, and swapping in the real detector changes one line.</p>
+
+        <p><b>Continuous integration.</b> A GitHub Actions workflow on a macOS runner builds the app for the iOS Simulator without code signing on every pull request and every push to <span class="sans">main</span>, and uploads its logs. Pull requests cannot merge until that build is green and a teammate has reviewed the change.</p>
+
+        <p><b>Privacy.</b> The photo is never uploaded. Inference is local, there is no analytics SDK, and an image is written to the photo library only when the user taps Save.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Architecture</h2>
+      <svg class="arch" viewBox="0 0 980 330" role="img" aria-label="Architecture diagram. Training runs off device: source images are letterboxed, split, used to fine-tune EfficientNetB0, pruned, evaluated, saved as a Keras model, and converted by coremltools into a Core ML package. On device, the camera or photo library feeds the scan view model, which calls the image detector protocol, the Core ML detector, and the result view.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-faint)"/>
+          </marker>
+        </defs>
+        <style>
+          .bx{fill:var(--tile);stroke:var(--rule);stroke-width:1.2;rx:4}
+          .bxk{fill:var(--band);stroke:var(--green-mid);stroke-width:1.4}
+          .t{font-family:"IBM Plex Sans",sans-serif;font-size:12px;fill:var(--ink)}
+          .ts{font-family:"IBM Plex Sans",sans-serif;font-size:10.5px;fill:var(--ink-soft)}
+          .lane{font-family:"IBM Plex Sans",sans-serif;font-size:11px;font-weight:600;fill:var(--ink-faint);letter-spacing:.08em}
+          .ln{stroke:var(--ink-faint);stroke-width:1.3;fill:none;marker-end:url(#ar)}
+        </style>
+
+        <text class="lane" x="14" y="16">OFF DEVICE &mdash; PYTHON TRAINING PIPELINE</text>
+
+        <rect class="bx" x="14" y="30" width="224" height="50" rx="4"/>
+        <text class="t" x="126" y="50" text-anchor="middle">2,766 labelled images</text>
+        <text class="ts" x="126" y="66" text-anchor="middle">nits vs. other</text>
+
+        <rect class="bx" x="258" y="30" width="170" height="50" rx="4"/>
+        <text class="t" x="343" y="50" text-anchor="middle">Letterbox</text>
+        <text class="ts" x="343" y="66" text-anchor="middle">224&times;224, Pillow</text>
+
+        <rect class="bx" x="448" y="30" width="224" height="50" rx="4"/>
+        <text class="t" x="560" y="50" text-anchor="middle">Stratified 70 / 15 / 15</text>
+        <text class="ts" x="560" y="66" text-anchor="middle">96 comb frames held out</text>
+
+        <rect class="bx" x="692" y="30" width="224" height="50" rx="4"/>
+        <text class="t" x="804" y="50" text-anchor="middle">EfficientNetB0</text>
+        <text class="ts" x="804" y="66" text-anchor="middle">ImageNet, two-phase</text>
+
+        <line class="ln" x1="238" y1="55" x2="256" y2="55"/>
+        <line class="ln" x1="428" y1="55" x2="446" y2="55"/>
+        <line class="ln" x1="672" y1="55" x2="690" y2="55"/>
+        <path class="ln" d="M804 80 L804 95 L126 95 L126 108"/>
+
+        <rect class="bx" x="14" y="110" width="224" height="50" rx="4"/>
+        <text class="t" x="126" y="130" text-anchor="middle">Lottery-ticket pruning</text>
+        <text class="ts" x="126" y="146" text-anchor="middle">10&ndash;80 % sparsity sweep</text>
+
+        <rect class="bx" x="258" y="110" width="170" height="50" rx="4"/>
+        <text class="t" x="343" y="130" text-anchor="middle">Evaluation</text>
+        <text class="ts" x="343" y="146" text-anchor="middle">test + comb OOD</text>
+
+        <rect class="bx" x="448" y="110" width="224" height="50" rx="4"/>
+        <text class="t" x="560" y="130" text-anchor="middle">coremltools 9.0</text>
+        <text class="ts" x="560" y="146" text-anchor="middle">ML Program, iOS 17</text>
+
+        <rect class="bx bxk" x="692" y="110" width="224" height="50" rx="4"/>
+        <text class="t" x="804" y="130" text-anchor="middle">ParasiteNits.mlpackage</text>
+        <text class="ts" x="804" y="146" text-anchor="middle">8 MB, float16 weights</text>
+
+        <line class="ln" x1="238" y1="135" x2="256" y2="135"/>
+        <line class="ln" x1="428" y1="135" x2="446" y2="135"/>
+        <line class="ln" x1="672" y1="135" x2="690" y2="135"/>
+
+        <line x1="14" y1="182" x2="966" y2="182" stroke="var(--rule)" stroke-width="1" stroke-dasharray="5 5"/>
+        <text class="lane" x="14" y="204">ON DEVICE &mdash; iPHONE, NO NETWORK</text>
+
+        <rect class="bx" x="14" y="216" width="190" height="44" rx="4"/>
+        <text class="t" x="109" y="234" text-anchor="middle">Camera</text>
+        <text class="ts" x="109" y="249" text-anchor="middle">AVFoundation</text>
+
+        <rect class="bx" x="14" y="270" width="190" height="44" rx="4"/>
+        <text class="t" x="109" y="288" text-anchor="middle">Photo library</text>
+        <text class="ts" x="109" y="303" text-anchor="middle">PhotosUI</text>
+
+        <rect class="bx" x="234" y="243" width="160" height="44" rx="4"/>
+        <text class="t" x="314" y="261" text-anchor="middle">ScanViewModel</text>
+        <text class="ts" x="314" y="276" text-anchor="middle">state + progress</text>
+
+        <rect class="bx" x="424" y="243" width="160" height="44" rx="4"/>
+        <text class="t" x="504" y="261" text-anchor="middle">ImageDetector</text>
+        <text class="ts" x="504" y="276" text-anchor="middle">protocol seam</text>
+
+        <rect class="bx bxk" x="614" y="243" width="160" height="44" rx="4"/>
+        <text class="t" x="694" y="261" text-anchor="middle">Core ML + Vision</text>
+        <text class="ts" x="694" y="276" text-anchor="middle">threshold 0.5</text>
+
+        <rect class="bx" x="804" y="243" width="160" height="44" rx="4"/>
+        <text class="t" x="884" y="261" text-anchor="middle">ResultView</text>
+        <text class="ts" x="884" y="276" text-anchor="middle">confidence ring</text>
+
+        <path class="ln" d="M204 238 L218 238 L218 258 L232 258"/>
+        <path class="ln" d="M204 292 L218 292 L218 272 L232 272"/>
+        <line class="ln" x1="394" y1="265" x2="422" y2="265"/>
+        <line class="ln" x1="584" y1="265" x2="612" y2="265"/>
+        <line class="ln" x1="774" y1="265" x2="802" y2="265"/>
+        <path class="ln" d="M804 160 L804 200 L694 200 L694 241"/>
+        <text class="ts" x="716" y="196">bundled into the app</text>
+      </svg>
+      <p class="caption">The two halves meet at one file. Everything above the dashed line runs once, on a workstation with a GPU; everything below runs on the phone, in milliseconds, with no network call. The protocol seam is what let the interface and the model be built in parallel.</p>
+    </section>
+
+  </div>
+
+  <!-- ================= COLUMN 3 ================= -->
+  <div class="col">
+
+    <section>
+      <h2>Features</h2>
+      <div class="feature">
+        <div class="ftag">Capture</div>
+        <p>One screen, two native paths: take a photo with the in-app camera, or choose an existing close-up from the library. The camera holds continuous autofocus because the subject is centimetres from the lens, and every permission state has a screen that explains what to do next.</p>
+      </div>
+      <div class="feature">
+        <div class="ftag">Analyse</div>
+        <p>The photo is classified on the device by a Core&nbsp;ML model, typically in well under a second. Nothing is uploaded, so the app works with no signal and the image never leaves the phone.</p>
+      </div>
+      <div class="feature">
+        <div class="ftag">Result</div>
+        <p>A dedicated result page leads with the estimate on an animated confidence ring, then explains what the number does and does not mean. &ldquo;No nits detected&rdquo; means the photo fell into the broad <i>other</i> class, not that a specific condition was ruled out.</p>
+      </div>
+      <div class="feature">
+        <div class="ftag">Act</div>
+        <p>A positive result is paired with comb-and-check guidance and a plain instruction to confirm with a pharmacist or doctor. The screening-aid statement stays on screen beside the result rather than hidden behind a disclosure.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Results</h2>
+      <div class="tiles">
+        <div class="tile"><div class="n">0.992</div><div class="l">Test AUC, 401 held-out images</div></div>
+        <div class="tile"><div class="n">91.3%</div><div class="l">Recall on the held-out test set</div></div>
+        <div class="tile"><div class="n">96/96</div><div class="l">Unseen comb frames detected</div></div>
+        <div class="tile"><div class="n">8 MB</div><div class="l">Model shipped inside the app</div></div>
+      </div>
+      <div class="tbl-wrap">
+      <table>
+        <caption class="caption" style="text-align:left;margin:0 0 6px">Lottery-ticket sweep &mdash; held-out test set and the 96-frame comb set</caption>
+        <thead>
+          <tr><th>Model</th><th>Test F1</th><th>Comb</th><th>False&nbsp;+</th><th>Size</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Unpruned baseline</td><td>0.945</td><td>100 %</td><td>1.0 %</td><td>16.2 MB</td></tr>
+          <tr><td>20 % sparsity</td><td>0.983</td><td>100 %</td><td>0 %</td><td>13.0 MB</td></tr>
+          <tr><td>40 % sparsity</td><td>0.980</td><td>100 %</td><td>0 %</td><td>9.9 MB</td></tr>
+          <tr class="hl"><td>60 % sparsity</td><td>0.986</td><td>100 %</td><td>0 %</td><td>6.7 MB</td></tr>
+          <tr><td>70 % sparsity</td><td>0.963</td><td>100 %</td><td>3.1 %</td><td>5.1 MB</td></tr>
+          <tr class="dim"><td>80 % &mdash; stopped</td><td>0.915</td><td>57 %</td><td>3.1 %</td><td>3.5 MB</td></tr>
+          <tr class="dim"><td>Random init &mdash; stopped</td><td>0.763</td><td>34 %</td><td>30.2 %</td><td>14.6 MB</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="caption">Pruning to 60&nbsp;% sparsity removes three fifths of the weights and loses nothing measurable, while random initialisation fails at the first round &mdash; the pretrained starting point is doing the work, exactly as the lottery-ticket hypothesis predicts.</p>
+      <div class="note"><b>How we read these numbers.</b> The 96 comb frames come from a single video of one comb, so detecting all of them is one scene passed rather than a measured recall of 100&nbsp;%. The figure we quote is the <b>91.3&nbsp;% recall on the 401-image held-out set</b>. Recall, not precision, is the axis that still needs work: a missed infestation costs more than a false alarm.</div>
+    </section>
+
+    <section>
+      <h2>Tools</h2>
+      <div class="toolrow">
+        <div class="toollab">Model</div>
+        <div class="chips">
+          <span class="chip">Python 3.11</span><span class="chip">TensorFlow 2.21</span><span class="chip">Keras 3.15</span>
+          <span class="chip">EfficientNetB0</span><span class="chip">MobileNetV3</span><span class="chip">scikit-learn</span>
+          <span class="chip">Pillow</span><span class="chip">NumPy</span><span class="chip">pandas</span><span class="chip">Matplotlib</span>
+          <span class="chip">Jupyter</span><span class="chip">CUDA / RTX 5070</span>
+        </div>
+      </div>
+      <div class="toolrow">
+        <div class="toollab">Export</div>
+        <div class="chips">
+          <span class="chip">coremltools 9.0</span><span class="chip">Core ML</span><span class="chip">ML Program</span><span class="chip">TensorFlow Lite</span>
+        </div>
+      </div>
+      <div class="toolrow">
+        <div class="toollab">iOS</div>
+        <div class="chips">
+          <span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">Vision</span><span class="chip">AVFoundation</span>
+          <span class="chip">PhotosUI</span><span class="chip">Combine</span><span class="chip">Xcode 27</span><span class="chip">iOS 17</span>
+        </div>
+      </div>
+      <div class="toolrow">
+        <div class="toollab">Process</div>
+        <div class="chips">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitHub Actions</span>
+          <span class="chip">xcodebuild</span><span class="chip">Jira</span><span class="chip">Notion</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Future Work</h2>
+      <div class="body">
+        <p><b>Android.</b> The sponsor asked for both platforms. The pruned tickets already export to TensorFlow Lite at about 4.6&nbsp;MB; the unpruned model does not, because its graph needs ops the default converter cannot lower. That alone is an argument for shipping a pruned ticket.</p>
+        <p><b>Video screening.</b> Combing is a continuous motion, and a single still asks the user to catch the right instant. Running the classifier over a short video and aggregating across frames would match how people actually use a lice comb, and would turn 96 correlated frames into a real signal.</p>
+        <p><b>Calibrated uncertainty.</b> A raw sigmoid output is not a confidence interval. Before the app shows an interval it needs a method &mdash; temperature scaling or a conformal approach &mdash; with coverage validated on photos the model has never seen.</p>
+        <p><b>Scan history and billing.</b> On-device record keeping and a pay-per-use flow are both in the sponsor's brief and both unbuilt. History raises a privacy question worth settling deliberately: what is stored, for how long, and whether an image is kept at all.</p>
+        <p><b>Field testing.</b> Every number on this poster comes from one dataset split and one video. The test that matters is fresh photographs of real infestations, across hair colours, lighting, and combs the model has never seen.</p>
+      </div>
+    </section>
+
+  </div>
+
+</div>
+</div>
+
+<footer>
+  <div>CS&nbsp;490 Senior Project &middot; University of San Francisco &middot; Fall 2026</div>
+  <div>Screening aid only. Not a medical device and not a diagnosis.</div>
+</footer>
