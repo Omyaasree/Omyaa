@@ -32,6 +32,21 @@
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
 
+  // "Demo video" links open the project and play its video in place
+  document.querySelectorAll('.play-demo').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var video = document.getElementById(link.dataset.target);
+      if (!video) return;
+      e.preventDefault();
+      var row = video.closest('.row');
+      if (!row.classList.contains('is-open')) row.querySelector('.row-title').click();
+      setTimeout(function () {
+        video.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        video.play().catch(function () {});
+      }, 350);
+    });
+  });
+
   // Skill pins
   var pins = Array.prototype.slice.call(document.querySelectorAll('.pin'));
   var hint = document.getElementById('chip-hint');
