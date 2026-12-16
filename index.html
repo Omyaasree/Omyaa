@@ -1,434 +1,514 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Omyaa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #050505;
-            --text: #ffffff;
-            --accent: #007aff;
-            --secondary: rgba(255,255,255,0.4);
-            --subtle: rgba(255,255,255,0.08);
-            --panel-bg: rgba(10,10,12,0.96);
-        }
-
-        * { margin:0; padding:0; box-sizing:border-box; }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'DM Mono', monospace;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 10%;
-        }
-
-        /* ── Glow ── */
-        #glow {
-            position: fixed;
-            width: 700px; height: 700px;
-            background: radial-gradient(circle, rgba(0,122,255,0.09) 0%, transparent 68%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-            transform: translate(-50%,-50%);
-            transition: left .08s, top .08s;
-        }
-
-        /* ── Noise ── */
-        .noise {
-            position: fixed; inset: 0;
-            pointer-events: none; opacity: .04; z-index: 1;
-            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
-        }
-
-        /* ── Intro ── */
-        .intro {
-            max-width: 420px;
-            z-index: 10;
-            animation: fadeUp 1.2s cubic-bezier(.16,1,.3,1) both;
-        }
-
-        .intro h1 {
-            font-family: 'DM Serif Display', serif;
-            font-size: clamp(2.2rem, 5vw, 3.8rem);
-            font-weight: 400;
-            letter-spacing: -1px;
-            line-height: 1.05;
-            margin-bottom: 12px;
-        }
-
-        .intro h1 em {
-            font-style: italic;
-            color: var(--accent);
-        }
-
-        .tagline {
-            color: var(--secondary);
-            font-size: .78rem;
-            line-height: 1.7;
-            margin-bottom: 22px;
-            font-weight: 300;
-        }
-
-        /* GPA pill */
-        .gpa-pill {
-            display: inline-block;
-            font-size: .65rem;
-            padding: 3px 9px;
-            border: 1px solid rgba(0,122,255,.4);
-            border-radius: 20px;
-            color: var(--accent);
-            margin-bottom: 18px;
-            letter-spacing: .5px;
-        }
-
-        .contact-links {
-            display: flex; gap: 14px; font-size: .72rem; margin-bottom: 24px;
-        }
-        .contact-links a {
-            color: var(--accent); text-decoration: none;
-            opacity: .7; transition: opacity .3s;
-        }
-        .contact-links a:hover { opacity: 1; }
-
-        .skills-mini { display: flex; flex-wrap: wrap; gap: 7px; }
-        .skill-tag {
-            font-size: .65rem;
-            padding: 4px 10px;
-            border: 1px solid var(--subtle);
-            border-radius: 20px;
-            color: var(--secondary);
-            transition: border-color .3s, color .3s;
-        }
-        .skill-tag:hover { border-color: var(--accent); color: var(--text); }
-
-        /* ── Sidebar nav ── */
-        .sidebar {
-            display: flex; flex-direction: column;
-            gap: 18px; z-index: 10;
-        }
-
-        .nav-btn {
-            background: none; border: none;
-            color: var(--secondary);
-            font-family: 'DM Mono', monospace;
-            font-size: clamp(1.1rem, 3.5vw, 1.9rem);
-            font-weight: 300;
-            text-align: right;
-            cursor: pointer;
-            transition: all .4s cubic-bezier(.16,1,.3,1);
-            position: relative;
-            align-self: flex-end;
-            letter-spacing: -1px;
-            opacity: 0;
-            transform: translateX(20px);
-            animation: slideIn .8s forwards;
-        }
-        .nav-btn:nth-child(1){ animation-delay:.6s }
-        .nav-btn:nth-child(2){ animation-delay:.8s }
-        .nav-btn:nth-child(3){ animation-delay:1.0s }
-        .nav-btn:nth-child(4){ animation-delay:1.2s }
-
-        .nav-btn:hover { color: var(--text); transform: translateX(-8px); }
-        .nav-btn::after {
-            content:'';
-            position: absolute; right: -28px; top: 50%;
-            width: 0; height: 1px;
-            background: var(--accent);
-            transition: width .3s;
-        }
-        .nav-btn:hover::after { width: 18px; }
-
-        /* ── Overlay Panel ── */
-        .overlay {
-            position: fixed; inset: 0;
-            z-index: 100;
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(5,5,5,.7);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            opacity: 0; pointer-events: none;
-            transition: opacity .45s cubic-bezier(.16,1,.3,1);
-        }
-        .overlay.open { opacity: 1; pointer-events: all; }
-
-        .panel {
-            background: var(--panel-bg);
-            border: 1px solid var(--subtle);
-            border-radius: 16px;
-            width: min(860px, 92vw);
-            max-height: 82vh;
-            overflow-y: auto;
-            padding: 48px 52px;
-            position: relative;
-            transform: translateY(30px) scale(.97);
-            transition: transform .5s cubic-bezier(.16,1,.3,1);
-            scrollbar-width: thin;
-            scrollbar-color: rgba(255,255,255,.1) transparent;
-        }
-        .overlay.open .panel { transform: translateY(0) scale(1); }
-
-        .panel-close {
-            position: sticky; top: 0; float: right;
-            background: none; border: none;
-            color: var(--secondary); font-size: 1.4rem;
-            cursor: pointer; line-height: 1;
-            transition: color .2s;
-        }
-        .panel-close:hover { color: var(--text); }
-
-        .panel-title {
-            font-family: 'DM Serif Display', serif;
-            font-size: clamp(1.8rem, 4vw, 3rem);
-            font-weight: 400;
-            letter-spacing: -1px;
-            margin-bottom: 36px;
-            clear: both;
-        }
-        .panel-title em { font-style: italic; color: var(--accent); }
-
-        /* ── Cards ── */
-        .card {
-            border: 1px solid var(--subtle);
-            border-radius: 12px;
-            padding: 22px 26px;
-            margin-bottom: 16px;
-            transition: border-color .3s, background .3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .card::before {
-            content:'';
-            position: absolute; left: 0; top: 0; bottom: 0;
-            width: 3px;
-            background: var(--accent);
-            opacity: 0;
-            transition: opacity .3s;
-        }
-        .card:hover { border-color: rgba(0,122,255,.3); background: rgba(0,122,255,.03); }
-        .card:hover::before { opacity: 1; }
-
-        .card-header {
-            display: flex; justify-content: space-between;
-            align-items: baseline; gap: 12px; margin-bottom: 8px;
-        }
-        .card-title {
-            font-family: 'DM Serif Display', serif;
-            font-size: 1.15rem; font-weight: 400;
-        }
-        .card-meta {
-            font-size: .68rem; color: var(--secondary);
-            white-space: nowrap; flex-shrink: 0;
-        }
-        .card-role {
-            font-size: .72rem; color: var(--accent);
-            margin-bottom: 10px; letter-spacing: .3px;
-        }
-        .card-body {
-            font-size: .75rem; color: var(--secondary);
-            line-height: 1.75; font-weight: 300;
-        }
-        .card-body li { margin-left: 14px; margin-bottom: 4px; }
-        .card-link {
-            display: inline-block; margin-top: 10px;
-            font-size: .68rem; color: var(--accent);
-            text-decoration: none; opacity: .75;
-            transition: opacity .2s;
-        }
-        .card-link:hover { opacity: 1; }
-
-        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-        .tag {
-            font-size: .62rem; padding: 3px 9px;
-            border: 1px solid var(--subtle);
-            border-radius: 20px; color: var(--secondary);
-        }
-
-        /* awards row */
-        .award-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 14px 0; border-bottom: 1px solid var(--subtle);
-            font-size: .78rem;
-        }
-        .award-item:last-child { border-bottom: none; }
-        .award-name { color: var(--text); }
-        .award-year { color: var(--accent); font-size: .68rem; }
-
-        /* divider */
-        .section-label {
-            font-size: .62rem; letter-spacing: 2px;
-            color: rgba(255,255,255,.2);
-            text-transform: uppercase;
-            margin-bottom: 16px; margin-top: 32px;
-        }
-        .section-label:first-child { margin-top: 0; }
-
-        /* keyframes */
-        @keyframes slideIn { to { opacity:1; transform:translateX(0); } }
-        @keyframes fadeUp {
-            from { opacity:0; transform:translateY(14px); }
-            to   { opacity:1; transform:translateY(0); }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omyaasree Balaji, software and ML engineer</title>
+  <meta name="description" content="Omyaasree Balaji is a computer science senior at the University of San Francisco who builds machine-learning systems, iOS apps and hardware, from a 64-bit RISC-V processor to an on-device neural network.">
+  <meta property="og:title" content="Omyaasree Balaji, software and ML engineer">
+  <meta property="og:description" content="ML systems, iOS, full-stack and computer architecture projects by a USF CS senior graduating May 2027.">
+  <meta property="og:image" content="assets/img/riscv-poster.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='2' fill='%2320232A'/%3E%3Cg fill='%23C9972E'%3E%3Crect x='1' y='9' width='5' height='3'/%3E%3Crect x='1' y='15' width='5' height='3'/%3E%3Crect x='1' y='21' width='5' height='3'/%3E%3Crect x='26' y='9' width='5' height='3'/%3E%3Crect x='26' y='15' width='5' height='3'/%3E%3Crect x='26' y='21' width='5' height='3'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='1.5' fill='%23777'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+  <a class="skip" href="#work">Skip to projects</a>
 
-<div class="noise"></div>
-<div id="glow"></div>
-
-<!-- ── Intro ── -->
-<div class="intro">
-    <h1>Omyaa<em>sree</em><br>Balaji</h1>
-    <div class="gpa-pill">USF CS · AI Concentration · GPA 3.90</div>
-    <p class="tagline">
-        Third-year CS student at USF specializing in AI/ML &amp; Web Dev.<br>
-        Anthropic Claude Ambassador · Backend Intern @ Prakat Solutions.
-    </p>
-    <div class="contact-links">
-        <a href="mailto:omyaasree@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/omyaasree-balaji/" target="_blank">LinkedIn</a>
-        <a href="https://github.com/Omyaasree" target="_blank">GitHub</a>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="nav-name" href="#top">Omyaasree Balaji</a>
+      <nav aria-label="Sections">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="assets/Omyaasree-Balaji-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </nav>
     </div>
-    <div class="skills-mini">
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">Java</span>
-        <span class="skill-tag">Rust</span>
-        <span class="skill-tag">JavaScript</span>
-        <span class="skill-tag">C</span>
-        <span class="skill-tag">React</span>
-        <span class="skill-tag">AWS Certified</span>
-        <span class="skill-tag">PostgreSQL</span>
-        <span class="skill-tag">MongoDB</span>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero wrap">
+      <div class="hero-text">
+        <h1 class="name">Omyaasree<br>Balaji</h1>
+        <p class="lede">I build machine-learning systems and the software around them, from a 64-bit RISC-V processor up to an iOS app that runs a neural network on the phone.</p>
+        <p class="status"><span class="led" aria-hidden="true"></span>Computer science senior at the University of San Francisco, graduating May 2027. Looking for full-time software and ML engineering roles.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="mailto:omyaasree@gmail.com">Email me</a>
+          <a class="btn btn-line" href="assets/Omyaasree-Balaji-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+        </div>
+        <p class="elsewhere">
+          <a href="https://github.com/Omyaasree" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/omyaasree-balaji/" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+
+      <figure class="chip-fig">
+        <div class="chip" role="group" aria-label="Skills. Pick one to highlight the projects that use it.">
+          <ul class="pins pins-l">
+            <li><button class="pin" type="button" data-skill="python" aria-pressed="false"><span class="pin-label">Python</span><span class="lead"></span></button></li>
+            <li><button class="pin" type="button" data-skill="pytorch" aria-pressed="false"><span class="pin-label">PyTorch</span><span class="lead"></span></button></li>
+            <li><button class="pin" type="button" data-skill="tensorflow" aria-pressed="false"><span class="pin-label">TensorFlow</span><span class="lead"></span></button></li>
+            <li><button class="pin" type="button" data-skill="sklearn" aria-pressed="false"><span class="pin-label">scikit-learn</span><span class="lead"></span></button></li>
+            <li><button class="pin" type="button" data-skill="transformers" aria-pressed="false"><span class="pin-label">Transformers</span><span class="lead"></span></button></li>
+            <li><button class="pin" type="button" data-skill="gnn" aria-pressed="false"><span class="pin-label">Graph neural nets</span><span class="lead"></span></button></li>
+            <li><button class="pin" type="button" data-skill="swift" aria-pressed="false"><span class="pin-label">Swift</span><span class="lead"></span></button></li>
+            <li><button class="pin" type="button" data-skill="java" aria-pressed="false"><span class="pin-label">Java</span><span class="lead"></span></button></li>
+          </ul>
+
+          <div class="die" aria-hidden="true">
+            <span class="die-dot"></span>
+            <span class="die-mark">OB-27</span>
+            <span class="die-line">Omyaasree Balaji</span>
+            <span class="die-line die-small">ML / systems / iOS</span>
+            <span class="die-line die-small">USF San Francisco 2027</span>
+          </div>
+
+          <ul class="pins pins-r">
+            <li><button class="pin" type="button" data-skill="c" aria-pressed="false"><span class="lead"></span><span class="pin-label">C</span></button></li>
+            <li><button class="pin" type="button" data-skill="riscv" aria-pressed="false"><span class="lead"></span><span class="pin-label">RISC-V</span></button></li>
+            <li><button class="pin" type="button" data-skill="logic" aria-pressed="false"><span class="lead"></span><span class="pin-label">Digital logic</span></button></li>
+            <li><button class="pin" type="button" data-skill="rust" aria-pressed="false"><span class="lead"></span><span class="pin-label">Rust</span></button></li>
+            <li><button class="pin" type="button" data-skill="js" aria-pressed="false"><span class="lead"></span><span class="pin-label">JavaScript</span></button></li>
+            <li><button class="pin" type="button" data-skill="react" aria-pressed="false"><span class="lead"></span><span class="pin-label">React / Next.js</span></button></li>
+            <li><button class="pin" type="button" data-skill="sql" aria-pressed="false"><span class="lead"></span><span class="pin-label">SQL</span></button></li>
+            <li><button class="pin" type="button" data-skill="three" aria-pressed="false"><span class="lead"></span><span class="pin-label">Three.js</span></button></li>
+          </ul>
+        </div>
+        <figcaption class="chip-cap" aria-live="polite">
+          <span id="chip-hint">Pick a pin to see where I've used that skill.</span>
+          <a href="#work" class="chip-jump" id="chip-jump" hidden>See them</a>
+          <button type="button" class="chip-clear" id="chip-clear" hidden>Clear</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Projects -->
+    <section class="work wrap" id="work" aria-labelledby="work-h">
+      <div class="section-head">
+        <h2 id="work-h">Selected projects</h2>
+        <p>Open any project for what I did, how I checked it, and the tools I used.</p>
+      </div>
+
+      <ol class="rows" role="list">
+
+        <li class="row" data-skills="python tensorflow swift" id="parasiteid">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-parasiteid">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-title">ParasiteID</span>
+              <span class="row-sum">An iOS app that screens close-up hair photos for head-lice eggs, with the model running on the phone.</span>
+            </span>
+            <span class="row-fig">
+              <span class="bars" aria-label="Held-out results: accuracy 96.0 percent, precision 97.9 percent, recall 91.3 percent">
+                <span class="bar"><span class="bar-k">Accuracy</span><span class="bar-t"><span style="--v:96.0"></span></span><span class="bar-v">96.0%</span></span>
+                <span class="bar"><span class="bar-k">Precision</span><span class="bar-t"><span style="--v:97.9"></span></span><span class="bar-v">97.9%</span></span>
+                <span class="bar"><span class="bar-k">Recall</span><span class="bar-t"><span style="--v:91.3"></span></span><span class="bar-v">91.3%</span></span>
+              </span>
+            </span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-parasiteid" role="region" aria-label="ParasiteID details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">CS 490 senior team project for a real sponsor, Parasite ID LLC. Team of four. I owned the repository and led data, model conversion and integration.</p>
+                <ul>
+                  <li>Organized the image dataset and letterboxed all 2,766 images to 224 × 224 for training.</li>
+                  <li>Converted the team's EfficientNetB0 from Keras to an 8 MB Core ML package and checked it against the original: across 191 test images the largest probability difference was 0.034, and no prediction changed.</li>
+                  <li>Compared three ways of resizing camera photos. Letterboxing cut false positives on non-square photos from 2 in 10 (stretching) to 0 in 10, so it became the app's method.</li>
+                  <li>Built the SwiftUI integration with a "not sure" result for close calls, plus CI tests that verify the shipped model against its source on every push.</li>
+                  <li>Reported 91.3% recall on 401 held-out images instead of the 100% we saw on comb frames, because those frames all came from a single video.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Python, TensorFlow / Keras, coremltools, Swift, SwiftUI, Core ML, GitHub Actions</p>
+                <h3>Links</h3>
+                <p><a href="https://github.com/Omyaasree/ParasiteID" target="_blank" rel="noopener">Code on GitHub</a></p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="python gnn swift java" id="ontology">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-ontology">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-title">Code-to-ontology alignment at Mphasis</span>
+              <span class="row-sum">A pipeline that maps source-code knowledge graphs to business-domain ontologies by predicting the links nobody wrote down.</span>
+            </span>
+            <span class="row-fig"><span class="fact">GNN and TransE link prediction over unindexed schemas</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-ontology" role="region" aria-label="Mphasis pipeline details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">AI/ML internship in the NeoIP platform (neoZeta and Ontosphere), New York, July to October 2026.</p>
+                <ul>
+                  <li>Built the alignment pipeline that connects technical knowledge graphs from source code to business ontologies, using graph neural networks and TransE to infer relationships the schemas never declared.</li>
+                  <li>Developed a ranking model for primary and foreign business keys that combines PageRank and degree centrality, syntax-tree co-occurrence and CodeBERT embeddings, then pruned low-signal features to speed up the platform's shared services.</li>
+                  <li>Wrote Swift and Android Java syntax-tree parsers and wrappers so the platform could re-learn native mobile codebases and extract their business rules.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Python, Tree-sitter, CodeBERT, graph neural networks, TransE, graph centrality</p>
+                <h3>Links</h3>
+                <p class="muted">Internal company work, so there's no public code.</p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="python pytorch sklearn transformers" id="sentiment">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-sentiment">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-title">Sentimentally Unstable</span>
+              <span class="row-sum">Emotion and writing-style classifiers, plus a rewriter that shifts a sentence toward a target emotion with minimal edits.</span>
+            </span>
+            <span class="row-fig">
+              <span class="shift" aria-label="Rewriter hit the target emotion 17 percent of the time before and 88 percent after">
+                <span class="shift-k">Rewrites that hit the target emotion</span>
+                <span class="shift-t"><span class="shift-a" style="--v:17"></span><span class="shift-b" style="--v:88"></span></span>
+                <span class="shift-v"><span>17%</span><span>88%</span></span>
+              </span>
+            </span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-sentiment" role="region" aria-label="Sentimentally Unstable details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">CS 467 Natural Language Processing, team of two.</p>
+                <ul>
+                  <li>Prepared about 58,000 GoEmotions comments and 580,000 author-labeled Reddit comments. Split the style data by author, capped each author at 50 comments and dropped the subreddit field so labels couldn't leak.</li>
+                  <li>Fine-tuned DistilBERT: the emotion model reached macro-F1 0.781 against 0.730 for a TF-IDF baseline, with an expected calibration error of 0.023.</li>
+                  <li>Tuned per-class thresholds and added a "cannot be determined" band for style, which raised accuracy from 0.685 to 0.731 while still answering 75% of inputs.</li>
+                  <li>Audited the rewriter by hand and found that the style rewriter hit its target by inserting stereotyped words. Its real success rate was about 15%, not the 50% the metric showed, and we reported that as a finding.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Python, PyTorch, Hugging Face Transformers, scikit-learn, pandas</p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="python sklearn" id="cinematch">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-cinematch">
+            <span class="row-year">2025</span>
+            <span class="row-main">
+              <span class="row-title">CineMatch</span>
+              <span class="row-sum">A swipe-based movie recommender over a 722,317-film catalog, evaluated against real viewers' ratings.</span>
+            </span>
+            <span class="row-fig">
+              <span class="shift" aria-label="NDCG at 10 was 0.25 for gradient boosting and 0.91 for the k-nearest-neighbors ranker">
+                <span class="shift-k">NDCG@10, gradient boosting vs. kNN ranker</span>
+                <span class="shift-t"><span class="shift-a" style="--v:25"></span><span class="shift-b" style="--v:91"></span></span>
+                <span class="shift-v"><span>0.25</span><span>0.91</span></span>
+              </span>
+            </span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-cinematch" role="region" aria-label="CineMatch details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">CS 463 Foundations of Machine Learning, team of five.</p>
+                <ul>
+                  <li>Profiled missing values and duplicates, filled missing budgets with a k-nearest-neighbors regressor, and encoded genres, keywords and text into a sparse feature matrix with multi-label binarization, one-hot encoding and TF-IDF.</li>
+                  <li>Compared random forest, AdaBoost, gradient boosting, XGBoost ranking and kNN. The kNN ranker reached NDCG@10 of 0.91 against 0.25 for gradient boosting.</li>
+                  <li>Noticed the "liked" labels came from the same feature space the model searched, so I matched the Netflix Prize data's 17,770 titles to the catalog and streamed its raw rating files to evaluate against real users' 4- and 5-star ratings.</li>
+                  <li>Added mood-aware and seasonal recommendations with TF-IDF similarity and genre weighting.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Python, pandas, NumPy, SciPy, scikit-learn, XGBoost</p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="riscv logic" id="riscv-cpu">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-riscv-cpu">
+            <span class="row-year">2025</span>
+            <span class="row-main">
+              <span class="row-title">64-bit RISC-V processor</span>
+              <span class="row-sum">A single-cycle processor designed gate by gate, later extended to a pipeline with forwarding and branch prediction.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Arithmetic, branch, jump and 8, 32 and 64-bit load/store</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-riscv-cpu" role="region" aria-label="RISC-V processor details">
+            <div class="row-inner row-inner-media">
+              <video class="media" controls preload="none" poster="assets/img/riscv-poster.jpg" playsinline>
+                <source src="assets/video/riscv-processor.mp4" type="video/mp4">
+              </video>
+              <div class="detail">
+                <p class="detail-context">CS 315 Computer Architecture. The video shows the processor running its test programs in the Digital logic simulator.</p>
+                <ul>
+                  <li>Designed a 64-bit single-cycle RISC-V datapath supporting arithmetic, immediate, branch, jump and load/store instructions.</li>
+                  <li>Built the instruction decoder from a control-signal table, plus a register dashboard for stepping through programs and checking control lines.</li>
+                  <li>Extended the design to a pipelined processor with forwarding and branch prediction.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Digital logic simulator, RISC-V assembly</p>
+                <h3>Links</h3>
+                <p><a href="https://github.com/Omyaasree/Assembly-RISC-V-/tree/main/project06-Omyaasree-main" target="_blank" rel="noopener">Circuit files on GitHub</a></p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="c riscv" id="emulator">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-emulator">
+            <span class="row-year">2025</span>
+            <span class="row-main">
+              <span class="row-title">RISC-V emulator and cache simulator</span>
+              <span class="row-sum">An emulator in C that runs RISC-V programs and reports cache hit and miss rates.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Direct-mapped and set-associative caches</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-emulator" role="region" aria-label="Emulator details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">CS 315 Computer Architecture.</p>
+                <ul>
+                  <li>Wrote an emulator in C that decodes and executes RISC-V assembly programs.</li>
+                  <li>Added a cache simulator that reports hit and miss rates for direct-mapped and set-associative configurations.</li>
+                  <li>Wrote RISC-V assembly versions of recursive Fibonacci, sorting, linked-list counting and bit-sequence extraction, and checked each against its C equivalent.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>C, RISC-V assembly, Make</p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="js three sql" id="home-planner">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-home-planner">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-title">3D home planner</span>
+              <span class="row-sum">A browser app for laying out a home in 3D, furnishing it at real sizes and walking through it.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Multiple storeys, sun simulation, walk-through mode</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-home-planner" role="region" aria-label="Home planner details">
+            <div class="row-inner row-inner-media">
+              <img class="media" src="assets/img/home-planner.jpg" alt="The home planner showing a three-bedroom flat in 3D, with labeled rooms and furniture" width="640" height="400" loading="lazy">
+              <div class="detail">
+                <p class="detail-context">Personal project.</p>
+                <ul>
+                  <li>Starter layouts from a studio to a three-bedroom flat, with editable floors, walls, windows and stairs you can walk up between storeys.</li>
+                  <li>A furniture catalog in real dimensions, with live clearance measurements and wall snapping.</li>
+                  <li>A sun simulator, walk-through mode with working light switches, and per-floor wall paint.</li>
+                  <li>Projects save locally in IndexedDB, with optional sign-in sync through Supabase.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>JavaScript, Three.js, IndexedDB, Supabase (PostgreSQL)</p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="js" id="budget">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-budget">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-title">Statement Budget</span>
+              <span class="row-sum">Drop in bank and credit card statement PDFs and get your spending sorted into categories, without anything leaving your browser.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Parses statements entirely client-side</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-budget" role="region" aria-label="Statement Budget details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">Personal project.</p>
+                <ul>
+                  <li>Reads statement PDFs in the browser, detects the statement type, extracts each transaction and assigns a spending category.</li>
+                  <li>Dashboards for credit and debit spending, filterable by month, category and transaction type.</li>
+                  <li>Automated tests for the parser covering purchases, payments, refunds and debit-statement layouts.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>JavaScript, pdf.js, Chart.js, Node test runner</p>
+                <h3>Links</h3>
+                <p><a href="https://brokeagain-gules.vercel.app" target="_blank" rel="noopener">Try it live</a><br><a href="https://github.com/Omyaasree/BrokeAgain" target="_blank" rel="noopener">Code on GitHub</a></p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="js react" id="kiki">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-kiki">
+            <span class="row-year">2025</span>
+            <span class="row-main">
+              <span class="row-title">Kiki's Connect</span>
+              <span class="row-sum">An emergency-contact tool that shares a person's contacts instantly through a QR code or vCard.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Most Impactful Project, DonsHack 2025</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-kiki" role="region" aria-label="Kiki's Connect details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">Hackathon project, DonsHack 2025.</p>
+                <ul>
+                  <li>A mobile-first web app that generates QR codes and vCards so contacts can be shared in one scan.</li>
+                  <li>An access-controlled admin portal that lets authorized staff update records in real time.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>React, Next.js, Firestore, Vercel</p>
+                <h3>Links</h3>
+                <p><a href="https://kiki-user.vercel.app/" target="_blank" rel="noopener">Try it live</a></p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
+        <li class="row" data-skills="rust sql" id="rust">
+          <button class="row-head" type="button" aria-expanded="false" aria-controls="d-rust">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-title">Networked Rust applications</span>
+              <span class="row-sum">A client–server multiplayer game and a bookmarks web app backed by SQL.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Server-authoritative game state replication</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </button>
+          <div class="row-body" id="d-rust" role="region" aria-label="Rust applications details">
+            <div class="row-inner">
+              <div class="detail">
+                <p class="detail-context">CS 272 Software Development.</p>
+                <ul>
+                  <li>A multiplayer game in Bevy where clients send input messages and the server replicates game state to every client.</li>
+                  <li>A web app in Axum and SQLx that creates, edits, tags and deletes bookmarks in a SQLite database.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Rust, Bevy, Axum, SQLx, SQLite</p>
+              </aside>
+            </div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="smaller">
+        <h3>Smaller builds and coursework</h3>
+        <ul class="smaller-list">
+          <li data-skills="python"><strong>Code-similarity checker.</strong> A grading tool I use as a TA. It strips starter code and comments, can normalize variable names and strings, and flags pairs of submissions above a similarity threshold.</li>
+          <li data-skills="java"><strong>Data structures in Java.</strong> A doubly linked list, a compact prefix tree for dictionary lookups, BFS, DFS, Dijkstra's algorithm and several sorts.</li>
+          <li data-skills="python pytorch"><strong>Foundations of AI.</strong> CNNs on CIFAR-10 and Fashion-MNIST with an analysis of distribution shift, maze search, and an adversarial Connect 4 player.</li>
+          <li data-skills="python"><strong>HarmonyHub.</strong> A Flask music app on the Last.fm API for searching tracks and building playlists.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="exp wrap" id="experience" aria-labelledby="exp-h">
+      <div class="section-head">
+        <h2 id="exp-h">Experience</h2>
+      </div>
+      <ol class="timeline" role="list">
+        <li class="job" data-skills="python gnn swift java">
+          <p class="job-when">Jul 2026 to Oct 2026</p>
+          <div>
+            <h3 class="job-role">AI/ML Intern, Mphasis</h3>
+            <p class="job-where">New York</p>
+            <p>Built the code-to-ontology alignment pipeline and business-key ranking model described above, and extended the platform's code analysis to Swift and Android Java.</p>
+          </div>
+        </li>
+        <li class="job" data-skills="">
+          <p class="job-when">Jan 2025 to May 2026</p>
+          <div>
+            <h3 class="job-role">Claude Ambassador, Anthropic</h3>
+            <p class="job-where">San Francisco</p>
+            <p>Founded the Claude Builder Club at USF and ran workshops on advanced prompting and responsible AI development.</p>
+          </div>
+        </li>
+        <li class="job" data-skills="python">
+          <p class="job-when">May 2025 to Aug 2025</p>
+          <div>
+            <h3 class="job-role">Backend Developer Intern, Prakat Solutions (Dalrada Financial)</h3>
+            <p class="job-where">San Diego</p>
+            <p>Designed, built and tested more than 14 REST APIs in Python for financial system integration and data retrieval.</p>
+          </div>
+        </li>
+        <li class="job" data-skills="python java">
+          <p class="job-when">Jan 2024 to now</p>
+          <div>
+            <h3 class="job-role">Teaching Assistant, University of San Francisco</h3>
+            <p class="job-where">San Francisco</p>
+            <p>Support Intro to Python and Intermediate Java: data types, control flow, functions and object-oriented design. I also wrote the code-similarity tool the course uses for grading.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- About -->
+    <section class="about wrap" id="about" aria-labelledby="about-h">
+      <div class="about-text">
+        <h2 id="about-h">About</h2>
+        <p>I'm a computer science senior at USF in the honors program, with a concentration in artificial intelligence. I like work where the answer can be checked: a converted model that matches its source to the third decimal, a recommender scored against real people's ratings, a processor that passes its test programs.</p>
+        <p>When a metric looks better than the work, I'd rather say so. In my NLP project the numbers said the rewriter succeeded half the time; reading the outputs showed it was closer to 15%, and that became part of the write-up.</p>
+        <p>I'm a U.S. citizen and don't need sponsorship.</p>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Education</dt>
+          <dd><strong>B.S. Computer Science, Honors</strong><br>University of San Francisco, May 2027<br>AI concentration, GPA 3.90</dd>
+        </div>
+        <div>
+          <dt>Recognition</dt>
+          <dd>Newmark Women in Tech Scholarship, 2024 and 2025<br>Most Impactful Project, DonsHack 2025<br>1st place, beginners' category, DonsHack 2024</dd>
+        </div>
+        <div>
+          <dt>Certification</dt>
+          <dd>AWS Certified Cloud Practitioner</dd>
+        </div>
+        <div>
+          <dt>Community</dt>
+          <dd>Founder, Claude Builder Club at USF<br>Market outreach, Data Science Association</dd>
+        </div>
+        <div>
+          <dt>Coursework</dt>
+          <dd>Data structures and algorithms, computer architecture, software development, machine learning, Bayesian and deep learning, NLP</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <h2 class="foot-h">Get in touch</h2>
+      <a class="foot-mail" href="mailto:omyaasree@gmail.com">omyaasree@gmail.com</a>
+      <p class="foot-links">
+        <a href="https://linkedin.com/in/omyaasree-balaji/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Omyaasree" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/Omyaasree-Balaji-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </p>
+      <p class="foot-small">Plain HTML, CSS and JavaScript. Updated December 2026.</p>
     </div>
-</div>
+  </footer>
 
-<!-- ── Sidebar ── -->
-<div class="sidebar">
-    <button class="nav-btn" id="projects">projects</button>
-    <button class="nav-btn" id="works">work experience</button>
-    <button class="nav-btn" data-panel="awards">awards</button>
-    <button class="nav-btn" data-panel="education">education</button>
-</div>
-
-<!-- ══════════════ PANELS ══════════════ -->
-
-<!-- Awards -->
-<div class="overlay" id="panel-awards">
-    <div class="panel">
-        <button class="panel-close" data-close="awards">✕</button>
-        <h2 class="panel-title">A<em>wards</em></h2>
-
-        <div class="award-item">
-            <span class="award-name">Newmark Women in Tech Scholarship</span>
-            <span class="award-year">2024 &amp; 2025</span>
-        </div>
-        <div class="award-item">
-            <span class="award-name">1st Place · Beginners' Category — DonsHack 2024</span>
-            <span class="award-year">April 2024</span>
-        </div>
-        <div class="award-item">
-            <span class="award-name">Most Impactful Project — DonsHack 2025</span>
-            <span class="award-year">April 2025</span>
-        </div>
-
-        <p class="section-label" style="margin-top:36px">Clubs &amp; Community</p>
-        <div class="card">
-            <div class="card-body" style="line-height:2">
-                <div>Market Outreach · <span style="color:var(--text)">Data Science Association</span> — USF</div>
-                <div>Vice President · <span style="color:var(--text)">Claude Builder Club</span> — USF</div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Education -->
-<div class="overlay" id="panel-education">
-    <div class="panel">
-        <button class="panel-close" data-close="education">✕</button>
-        <h2 class="panel-title">Edu<em>cation</em></h2>
-
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">University of San Francisco</span>
-                <span class="card-meta">Aug 2023 – May 2027</span>
-            </div>
-            <div class="card-role">B.S. Computer Science · Honors · AI Concentration · GPA 3.90</div>
-            <div class="card-body" style="margin-top:6px">
-                U.S. Citizen — No sponsorship required.
-            </div>
-        </div>
-
-        <p class="section-label">Courses</p>
-        <div class="card">
-            <div class="tag-row" style="margin-top:0">
-                <span class="tag">Data Structures &amp; Algorithms</span>
-                <span class="tag">Computer Architecture</span>
-                <span class="tag">Software Development</span>
-                <span class="tag">AI &amp; Machine Learning</span>
-                <span class="tag">Bayesian / Deep Learning</span>
-            </div>
-        </div>
-
-        <p class="section-label">Certifications</p>
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title">AWS Certified Cloud Practitioner</span>
-                <span class="card-meta">Amazon Web Services</span>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-    /* Glow follows cursor */
-    const glow = document.getElementById('glow');
-    document.addEventListener('mousemove', e => {
-        requestAnimationFrame(() => {
-            glow.style.left = e.clientX + 'px';
-            glow.style.top  = e.clientY + 'px';
-        });
-    });
-
-    /* Page navigation — original behaviour */
-    document.getElementById('projects').addEventListener('click', () => {
-        window.location.href = 'projects.html';
-    });
-    document.getElementById('works').addEventListener('click', () => {
-        window.location.href = 'works.html';
-    });
-
-    /* Panel open / close — awards & education only */
-    document.querySelectorAll('.nav-btn[data-panel]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.getElementById('panel-' + btn.dataset.panel).classList.add('open');
-        });
-    });
-
-    document.querySelectorAll('.panel-close').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.getElementById('panel-' + btn.dataset.close).classList.remove('open');
-        });
-    });
-
-    document.querySelectorAll('.overlay').forEach(ov => {
-        ov.addEventListener('click', e => {
-            if (e.target === ov) ov.classList.remove('open');
-        });
-    });
-
-    /* ESC closes any open panel */
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape')
-            document.querySelectorAll('.overlay.open').forEach(ov => ov.classList.remove('open'));
-    });
-</script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>
