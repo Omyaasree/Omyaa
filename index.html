@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261217b">
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -21,6 +21,7 @@
     <div class="wrap nav-inner">
       <a class="nav-name" href="#top">Omyaasree Balaji</a>
       <nav aria-label="Sections">
+        <a href="#research">Research</a>
         <a href="#work">Projects</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
@@ -36,6 +37,7 @@
         <h1 class="name">Omyaasree<br>Balaji</h1>
         <p class="lede">I build machine-learning systems and the software around them, from a 64-bit RISC-V processor up to an iOS app that runs a neural network on the phone.</p>
         <p class="status"><span class="led" aria-hidden="true"></span>Computer science senior at the University of San Francisco, graduating May 2027. Looking for full-time software and ML engineering roles.</p>
+        <p class="citizen">U.S. citizen. No sponsorship required.</p>
         <div class="actions">
           <a class="btn btn-solid" href="mailto:omyaasree@gmail.com">Email me</a>
           <a class="btn btn-line" href="assets/Omyaasree-Balaji-Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
@@ -84,6 +86,37 @@
           <button type="button" class="chip-clear" id="chip-clear" hidden>Clear</button>
         </figcaption>
       </figure>
+    </section>
+
+    <!-- Research interests -->
+    <section class="research wrap" id="research" aria-labelledby="research-h">
+      <div class="section-head">
+        <h2 id="research-h">Research interests</h2>
+      </div>
+      <div class="research-body">
+        <div class="research-intro">
+          <p class="research-lede">I want to know how to verify code written by large language models, using checks that are hard to pass unless the code is actually correct.</p>
+          <p>Today, generated code is often accepted because it passes unit tests, a linter or another model's review, even when it is still wrong. I think the program's structure should decide which generated code to trust, not another model's opinion.</p>
+        </div>
+        <dl class="threads">
+          <div>
+            <dt>Which errors survive</dt>
+            <dd>Which mistakes in generated code get past those checks, such as missing input validation, unhandled edge cases and unsafe data handling, and which of them can be caught statically.</dd>
+          </div>
+          <div>
+            <dt>Structure over opinion</dt>
+            <dd>Combining program analysis, like syntax trees, data flow and types, with learned models, so that trust in generated code rests on what the program provably does.</dd>
+          </div>
+          <div>
+            <dt>Evaluations that hold up</dt>
+            <dd>Designing code-generation evaluations that can't be gamed or leaked, because benchmarks and LLM judges are checks too.</dd>
+          </div>
+        </dl>
+        <div class="thesis">
+          <h3>Proposed thesis</h3>
+          <p>How often is LLM-generated code that passes its unit tests rejected by a stronger checker, such as refinement types or formal verification? And what do the errors that survive testing have in common?</p>
+        </div>
+      </div>
     </section>
 
     <!-- Projects -->
@@ -584,8 +617,6 @@
       <div class="about-text">
         <h2 id="about-h">About</h2>
         <p>I'm a computer science senior at USF in the honors program, with a concentration in artificial intelligence. I like work where the answer can be checked: a converted model that matches its source to the third decimal, a recommender scored against real people's ratings, a processor that passes its test programs.</p>
-        <p>When a metric looks better than the work, I'd rather say so. In my NLP project the style rewriter sometimes hit its target, but reading the outputs showed it got there by rewriting the whole sentence, so we reported it as not reliable.</p>
-        <p>I'm a U.S. citizen and don't need sponsorship.</p>
       </div>
       <dl class="facts">
         <div>
@@ -602,7 +633,7 @@
         </div>
         <div>
           <dt>Community</dt>
-          <dd>Founder, Claude Builder Club at USF<br>Market outreach, Data Science Association</dd>
+          <dd>Founder, Claude Builder Club at USF<br>Vice President, Badminton Club at USF<br>Member, Women in Tech at USF<br>Market outreach, Data Science Association</dd>
         </div>
         <div>
           <dt>Coursework</dt>
@@ -624,6 +655,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=20261217"></script>
 </body>
 </html>
