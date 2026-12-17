@@ -525,6 +525,38 @@
           </div>
         </li>
 
+        <li class="row" data-skills="python js" id="harmonyhub">
+          <div class="row-head">
+            <span class="row-year">2026</span>
+            <span class="row-main">
+              <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-harmonyhub">HarmonyHub</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/Python/tree/main/finals/Final-Project" target="_blank" rel="noopener">Code</a><a class="chip-link chip-live" href="https://harmonyhub-eosin.vercel.app/" target="_blank" rel="noopener">Live site</a></span>
+              <span class="row-sum">Type one word, pick songs from thirty matches, and send them to a friend as a mixtape they can play or turn into a Spotify, YouTube Music or Apple Music playlist.</span>
+            </span>
+            <span class="row-fig"><span class="fact">Every tape is a shareable link, with no database</span></span>
+            <span class="row-tog" aria-hidden="true"></span>
+          </div>
+          <div class="row-body" id="d-harmonyhub" role="region" aria-label="HarmonyHub details">
+            <div class="row-inner row-inner-media">
+              <img class="media" src="assets/img/harmonyhub.jpg" alt="A HarmonyHub mixtape called Golden hour, from Omy, with a cassette, a note and five songs split across side A and side B" width="640" height="400" loading="lazy">
+              <div class="detail">
+                <p class="detail-context">Started as my CS110 final project in 2023, then rebuilt and deployed in 2026.</p>
+                <ul>
+                  <li>Searches the iTunes Search API for songs with album art and 30-second previews. When a Last.fm key is set it uses Last.fm and its listener counts instead, and falls back to iTunes if Last.fm refuses.</li>
+                  <li>Each tape's link holds its song IDs and label (a name, who it's from, a note), so a friend can open it, play the previews and jump to each song in Spotify, YouTube Music or Apple Music without signing in.</li>
+                  <li>Exports the tracklist as text or CSV for playlist transfer tools, and shows a "made you a mixtape" preview card when the link is pasted into a chat.</li>
+                  <li>Runs on Vercel as a serverless Flask function. Picks travel with the form instead of a server session, and every push to GitHub redeploys it.</li>
+                </ul>
+              </div>
+              <aside class="meta">
+                <h3>Tools</h3>
+                <p>Python, Flask, Jinja, JavaScript, iTunes Search API, Last.fm API, Vercel</p>
+                <h3>Links</h3>
+                <p><a href="https://harmonyhub-eosin.vercel.app/" target="_blank" rel="noopener">Try it live</a><br><a href="https://github.com/Omyaasree/Python/tree/main/finals/Final-Project" target="_blank" rel="noopener">Code on GitHub</a></p>
+              </aside>
+            </div>
+          </div>
+        </li>
+
         <li class="row" data-skills="rust sql" id="rust">
           <div class="row-head">
             <span class="row-year">2026</span>
@@ -559,7 +591,6 @@
           <li data-skills="python"><strong>Code-similarity checker.</strong> A grading tool I use as a TA. It strips starter code and comments, can normalize variable names and strings, and flags pairs of submissions above a similarity threshold.</li>
           <li data-skills="java"><strong>Data structures in Java.</strong> A song list linked in two sort orders at once, a compact prefix tree for dictionary lookups, Kruskal's and Prim's minimum spanning trees, Dijkstra's algorithm and several sorts. <a href="https://github.com/Omyaasree/DSA" target="_blank" rel="noopener">Code</a></li>
           <li data-skills="python pytorch"><strong>Foundations of AI.</strong> CNNs on CIFAR-10 and Fashion-MNIST with an analysis of distribution shift, maze search, and an adversarial Connect 4 player.</li>
-          <li data-skills="python"><strong>HarmonyHub.</strong> A Flask app that turns one word into a mixtape: search songs, play previews and get your picks back as a two-sided tape. <a href="https://harmonyhub-eosin.vercel.app/" target="_blank" rel="noopener">Live site</a>, <a href="https://github.com/Omyaasree/Python/tree/main/finals/Final-Project" target="_blank" rel="noopener">Code</a></li>
         </ul>
       </div>
     </section>
