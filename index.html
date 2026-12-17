@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261217b">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261217c">
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -151,7 +151,7 @@
                   <video id="parasiteid-demo" controls preload="none" playsinline poster="assets/img/parasiteid-demo-poster.jpg" width="420" height="908">
                     <source src="assets/video/parasiteid-demo.mp4" type="video/mp4">
                   </video>
-                  <figcaption>App demo on an iPhone, 1.5 minutes.</figcaption>
+                  <figcaption>App demo, 1.5 minutes.</figcaption>
                 </figure>
                 <figure class="doc">
                   <a href="assets/docs/parasiteid-final-presentation.pdf" target="_blank" rel="noopener"><img src="assets/img/parasiteid-slides.jpg" alt="Architecture slide from the ParasiteID final presentation: camera, on-device Core ML model, result screen and scan credits, all running on the phone" width="1280" height="720" loading="lazy"></a>
@@ -161,16 +161,16 @@
               <div class="detail">
                 <p class="detail-context">CS 490 senior team project for a real sponsor, Parasite ID LLC. Team of four. I owned the repository and led data, model conversion and integration.</p>
                 <ul>
-                  <li>Organized the image dataset and letterboxed all 2,766 images to 224 × 224 for training.</li>
-                  <li>Converted the team's EfficientNetB0 from Keras to an 8 MB Core ML package and checked it against the original: across 191 test images the largest probability difference was 0.034, and no prediction changed.</li>
+                  <li>Organized the image dataset and letterboxed all 2,766 images to 224 × 224: 2,672 for training and testing, plus 96 comb frames held out.</li>
+                  <li>Converted the team's EfficientNetB0 from Keras to an 8 MB Core ML package. Across 191 test images its largest probability difference from the original was 0.034, and a script confirms all 107 weight tensors in the shipped package match the trained checkpoint byte for byte.</li>
                   <li>Compared three ways of resizing camera photos. Letterboxing cut false positives on non-square photos from 2 in 10 (stretching) to 0 in 10, so it became the app's method.</li>
-                  <li>Built the SwiftUI integration with a "not sure" result for close calls, plus CI tests that verify the shipped model against its source on every push.</li>
-                  <li>Reported 91.3% recall on 401 held-out images instead of the 100% we saw on comb frames, because those frames all came from a single video.</li>
+                  <li>Wired the model into the SwiftUI app with a "not sure" result for scores between 0.40 and 0.60, and added the CI step and tests that verify the shipped model against its source on every pull request.</li>
+                  <li>Reported 91.3% recall on 401 held-out images instead of the 100% we saw on comb frames, because those frames all came from a single video. A hash check found no copies of the comb frames in the training set.</li>
                 </ul>
               </div>
               <aside class="meta">
                 <h3>Tools</h3>
-                <p>Python, TensorFlow / Keras, coremltools, Swift, SwiftUI, Core ML, GitHub Actions</p>
+                <p>Python, TensorFlow / Keras, coremltools, Swift, SwiftUI, Core ML, XCTest, GitHub Actions</p>
                 <h3>Links</h3>
                 <p><a href="https://github.com/Omyaasree/ParasiteID" target="_blank" rel="noopener">Code on GitHub</a></p>
                 <h3>Documents</h3>
@@ -215,7 +215,7 @@
             <span class="row-year">2026</span>
             <span class="row-main">
               <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-sentiment">Sentimentally Unstable</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/Sentimentally-Unstable" target="_blank" rel="noopener">Code</a></span>
-              <span class="row-sum">Emotion and writing-style classifiers, plus a rewriter that shifts a sentence toward a target emotion with minimal edits.</span>
+              <span class="row-sum">Emotion and gender-style classifiers for Reddit comments, plus a rewriter that shifts a sentence toward a target emotion with minimal edits.</span>
             </span>
             <span class="row-fig">
               <span class="shift" aria-label="Emotion macro-F1 was 0.730 for the TF-IDF baseline and 0.781 for fine-tuned DistilBERT">
@@ -235,16 +235,16 @@
               <div class="detail">
                 <p class="detail-context">CS 467 Natural Language Processing, team of two.</p>
                 <ul>
-                  <li>Prepared about 58,000 GoEmotions comments and 580,000 author-labeled Reddit comments. Split the style data by author, capped each author at 50 comments and dropped the subreddit field so labels couldn't leak.</li>
+                  <li>Prepared about 54,000 GoEmotions comments plus 3,700 synthetic fear sentences, and 296,000 Reddit comments from 5,000 authors labeled by gender. Split the style data by author, capped each author at 50 comments and dropped the subreddit field so labels couldn't leak.</li>
                   <li>Fine-tuned DistilBERT: the emotion model reached macro-F1 0.781 against 0.730 for a TF-IDF baseline, with an expected calibration error of 0.023.</li>
-                  <li>Added a "cannot be determined" band to the style classifier, which raised balanced accuracy from 0.685 to 0.731 on the inputs it does answer.</li>
+                  <li>Added a "cannot be determined" band to the gender-style classifier, which raised balanced accuracy from 0.685 to 0.731 on the 75% of inputs it still answers.</li>
                   <li>Built a rewriter that generates candidates with FLAN-T5 and reranks them with the classifiers. On 200 held-out sentences it reached the target emotion 32% of the time, with about five word edits and 0.87 similarity to the original.</li>
-                  <li>Reviewed rewrites by hand. The style rewriter only reached its target through large rewrites that lost the original meaning, so we reported it as not reliable instead of counting it as a result.</li>
+                  <li>Reviewed rewrites by hand. Asked to flip the gender style, the rewriter succeeded on 0 of 20 demo sentences, and the one success in the manual review came from a rewrite that lost the meaning, so we reported it as not working.</li>
                 </ul>
               </div>
               <aside class="meta">
                 <h3>Tools</h3>
-                <p>Python, PyTorch, Hugging Face Transformers, FLAN-T5, scikit-learn, pandas</p>
+                <p>Python, PyTorch, Hugging Face Transformers, FLAN-T5, sentence-transformers, scikit-learn, pandas</p>
                 <h3>Documents</h3>
                 <p><a href="assets/docs/sentimentally-unstable-slides.pdf" target="_blank" rel="noopener">Final presentation (PDF)</a></p>
                 <h3>Links</h3>
@@ -299,11 +299,11 @@
             <span class="row-year">2025</span>
             <span class="row-main">
               <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-cinematch">CineMatch</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/CineMatch" target="_blank" rel="noopener">Code</a></span>
-              <span class="row-sum">A swipe-based movie recommender over a 722,317-film catalog, evaluated against real viewers' ratings.</span>
+              <span class="row-sum">A movie recommender you train by swiping, built over a 722,317-film catalog with mood and seasonal picks.</span>
             </span>
             <span class="row-fig">
-              <span class="shift" aria-label="NDCG at 10 was 0.25 for gradient boosting and 0.91 for the k-nearest-neighbors ranker">
-                <span class="shift-k">NDCG@10, gradient boosting vs. kNN ranker</span>
+              <span class="shift" aria-label="In the paper, NDCG at 10 was 0.25 for gradient boosting and 0.91 for the k-nearest-neighbors ranker">
+                <span class="shift-k">NDCG@10 in the paper, gradient boosting vs. kNN</span>
                 <span class="shift-t"><span class="shift-a" style="--v:25"></span><span class="shift-b" style="--v:91"></span></span>
                 <span class="shift-v"><span>0.25</span><span>0.91</span></span>
               </span>
@@ -319,15 +319,15 @@
               <div class="detail">
                 <p class="detail-context">CS 463 Foundations of Machine Learning, team of five.</p>
                 <ul>
-                  <li>Profiled missing values and duplicates, filled missing budgets with a k-nearest-neighbors regressor, and encoded genres, keywords and text into a sparse feature matrix with multi-label binarization, one-hot encoding and TF-IDF.</li>
-                  <li>Compared random forest, AdaBoost, gradient boosting, XGBoost ranking and kNN. The kNN ranker reached NDCG@10 of 0.91 against 0.25 for gradient boosting.</li>
-                  <li>Noticed the "liked" labels came from the same feature space the model searched, so I matched the Netflix Prize data's 17,770 titles to the catalog and streamed its raw rating files to evaluate against real users' 4- and 5-star ratings.</li>
+                  <li>Profiled missing values and duplicates, compared kNN, random forest and AdaBoost for filling missing budgets (random forest won, R² 0.71), and encoded genres, keywords and categories into a sparse feature matrix with multi-label binarization and one-hot encoding.</li>
+                  <li>Compared random forest, AdaBoost, gradient boosting, XGBoost ranking and kNN on test profiles whose relevant movies were set by feature similarity. The paper reports NDCG@10 of 0.91 for the tuned kNN ranker against about 0.25 for gradient boosting.</li>
+                  <li>Because those labels came from the same features the model searched, I matched the Netflix Prize data's 17,770 titles to the catalog and streamed its raw rating files to evaluate against real users' 4- and 5-star ratings.</li>
                   <li>Added mood-aware and seasonal recommendations with TF-IDF similarity and genre weighting.</li>
                 </ul>
               </div>
               <aside class="meta">
                 <h3>Tools</h3>
-                <p>Python, pandas, NumPy, SciPy, scikit-learn, XGBoost</p>
+                <p>Python, pandas, NumPy, SciPy, scikit-learn, XGBoost, Gradio</p>
                 <h3>Documents</h3>
                 <p><a href="assets/docs/cinematch-paper.pdf" target="_blank" rel="noopener">Research paper (PDF)</a><br><a href="assets/docs/cinematch-slides.pdf" target="_blank" rel="noopener">Presentation slides (PDF)</a></p>
                 <h3>Links</h3>
@@ -342,7 +342,7 @@
             <span class="row-year">2025</span>
             <span class="row-main">
               <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-riscv-cpu">64-bit RISC-V processor</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/Assembly-RISC-V-/tree/main/project06-Omyaasree-main" target="_blank" rel="noopener">Code</a></span>
-              <span class="row-sum">A single-cycle processor designed gate by gate, later extended to a pipeline with forwarding and branch prediction.</span>
+              <span class="row-sum">A single-cycle processor built in a logic simulator, later rebuilt as a five-stage pipeline with forwarding and hazard detection.</span>
             </span>
             <span class="row-fig"><span class="fact">Arithmetic, branch, jump and 8, 32 and 64-bit load/store</span></span>
             <span class="row-tog" aria-hidden="true"></span>
@@ -357,14 +357,15 @@
                 <ul>
                   <li>Designed a 64-bit single-cycle RISC-V datapath supporting arithmetic, immediate, branch, jump and load/store instructions.</li>
                   <li>Built the instruction decoder from a control-signal table, plus a register dashboard for stepping through programs and checking control lines.</li>
-                  <li>Extended the design to a pipelined processor with forwarding and branch prediction.</li>
+                  <li>Rebuilt it as a five-stage pipeline with pipeline registers, a forwarding unit, load-use stalls and pipeline flushes on taken branches and jumps.</li>
+                  <li>Tested it against the course's 24 test programs, including recursive Fibonacci, sorting and palindrome checks.</li>
                 </ul>
               </div>
               <aside class="meta">
                 <h3>Tools</h3>
                 <p>Digital logic simulator, RISC-V assembly</p>
                 <h3>Links</h3>
-                <p><a href="https://github.com/Omyaasree/Assembly-RISC-V-/tree/main/project06-Omyaasree-main" target="_blank" rel="noopener">Circuit files on GitHub</a></p>
+                <p><a href="https://github.com/Omyaasree/Assembly-RISC-V-/tree/main/project06-Omyaasree-main" target="_blank" rel="noopener">Single-cycle circuit on GitHub</a><br><a href="https://github.com/Omyaasree/Assembly-RISC-V-/tree/main/project07-Omyaasree-main" target="_blank" rel="noopener">Pipelined circuit on GitHub</a></p>
                 <h3>Documents</h3>
                 <p><a href="assets/docs/riscv-instruction-decoder.pdf" target="_blank" rel="noopener">Instruction decoder control table (PDF)</a></p>
               </aside>
@@ -387,8 +388,8 @@
               <div class="detail">
                 <p class="detail-context">CS 315 Computer Architecture.</p>
                 <ul>
-                  <li>Wrote an emulator in C that decodes and executes RISC-V assembly programs.</li>
-                  <li>Added a cache simulator that reports hit and miss rates for direct-mapped and set-associative configurations.</li>
+                  <li>Wrote an emulator in C that decodes and executes RISC-V machine code, and reports instruction counts, loads, stores and taken branches.</li>
+                  <li>Added an instruction-cache simulator with configurable size, block size and associativity and LRU replacement, reporting hit and miss rates for direct-mapped and set-associative caches.</li>
                   <li>Wrote RISC-V assembly versions of recursive Fibonacci, sorting, linked-list counting and bit-sequence extraction, and checked each against its C equivalent.</li>
                 </ul>
               </div>
@@ -419,7 +420,7 @@
                 <ul>
                   <li>Wrote a text version of the game for two people, with move validation, captures, bonus turns and end-of-game scoring.</li>
                   <li>Added a computer opponent that chooses moves in priority order: steal seeds, earn a bonus turn, fill the opponent's empty pits to block their steals, then defend or play its largest pit.</li>
-                  <li>Turned it into a TCP client for a class tournament: it logs in, keeps the board in sync from the opponent's moves, and sends its own moves using a length-prefixed message protocol.</li>
+                  <li>Turned it into a TCP client for a class tournament: it logs in, follows the server's game messages, and sends its own moves using a length-prefixed message protocol.</li>
                 </ul>
               </div>
               <aside class="meta">
@@ -481,6 +482,7 @@
                 <ul>
                   <li>Reads statement PDFs in the browser, detects the statement type, extracts each transaction and assigns a spending category.</li>
                   <li>Dashboards for credit and debit spending, filterable by month, category and transaction type.</li>
+                  <li>Monthly budgets per category, manual entries, CSV export, and a SHA-256 check that skips statements you've already imported.</li>
                   <li>Automated tests for the parser covering purchases, payments, refunds and debit-statement layouts.</li>
                 </ul>
               </div>
@@ -499,7 +501,7 @@
             <span class="row-year">2025</span>
             <span class="row-main">
               <span class="row-titleline"><button class="row-title" type="button" aria-expanded="false" aria-controls="d-kiki">Kiki's Connect</button><a class="chip-link chip-code" href="https://github.com/Omyaasree/kikisconnect" target="_blank" rel="noopener">Code</a><a class="chip-link chip-live" href="https://kiki-user.vercel.app/" target="_blank" rel="noopener">Live site</a></span>
-              <span class="row-sum">An emergency-contact tool that shares a person's contacts instantly through a QR code or vCard.</span>
+              <span class="row-sum">A QR code that lets USF students save key campus contacts, like Public Safety, Title IX and Student Housing, to their phone in one scan.</span>
             </span>
             <span class="row-fig"><span class="fact">Most Impactful Project, DonsHack 2025</span></span>
             <span class="row-tog" aria-hidden="true"></span>
@@ -507,15 +509,15 @@
           <div class="row-body" id="d-kiki" role="region" aria-label="Kiki's Connect details">
             <div class="row-inner">
               <div class="detail">
-                <p class="detail-context">Hackathon project, DonsHack 2025.</p>
+                <p class="detail-context">Hackathon project, DonsHack 2025, team of three, built for a brief from USF's Department of Housing.</p>
                 <ul>
-                  <li>A mobile-first web app that generates QR codes and vCards so contacts can be shared in one scan.</li>
-                  <li>An access-controlled admin portal that lets authorized staff update records in real time.</li>
+                  <li>A Next.js page where students pick which contacts they want and download them as one vCard, with import steps for iPhone and Android.</li>
+                  <li>A separate admin app for adding, editing and removing contacts in Firestore.</li>
                 </ul>
               </div>
               <aside class="meta">
                 <h3>Tools</h3>
-                <p>React, Next.js, Firestore, Vercel</p>
+                <p>React, Next.js, Material UI, Firestore, Vercel</p>
                 <h3>Links</h3>
                 <p><a href="https://github.com/Omyaasree/kikisconnect" target="_blank" rel="noopener">Code on GitHub</a><br><a href="https://kiki-user.vercel.app/" target="_blank" rel="noopener">Try it live</a></p>
               </aside>
@@ -555,9 +557,9 @@
         <h3>Smaller builds and coursework</h3>
         <ul class="smaller-list">
           <li data-skills="python"><strong>Code-similarity checker.</strong> A grading tool I use as a TA. It strips starter code and comments, can normalize variable names and strings, and flags pairs of submissions above a similarity threshold.</li>
-          <li data-skills="java"><strong>Data structures in Java.</strong> A doubly linked list, a compact prefix tree for dictionary lookups, BFS, DFS, Dijkstra's algorithm and several sorts. <a href="https://github.com/Omyaasree/DSA" target="_blank" rel="noopener">Code</a></li>
+          <li data-skills="java"><strong>Data structures in Java.</strong> A song list linked in two sort orders at once, a compact prefix tree for dictionary lookups, Kruskal's and Prim's minimum spanning trees, Dijkstra's algorithm and several sorts. <a href="https://github.com/Omyaasree/DSA" target="_blank" rel="noopener">Code</a></li>
           <li data-skills="python pytorch"><strong>Foundations of AI.</strong> CNNs on CIFAR-10 and Fashion-MNIST with an analysis of distribution shift, maze search, and an adversarial Connect 4 player.</li>
-          <li data-skills="python"><strong>HarmonyHub.</strong> A Flask music app on the Last.fm API for searching tracks and building playlists. <a href="https://github.com/Omyaasree/Python/tree/main/finals" target="_blank" rel="noopener">Code</a></li>
+          <li data-skills="python"><strong>HarmonyHub.</strong> A Flask music app on the Last.fm API for searching tracks and collecting them into a playlist. <a href="https://github.com/Omyaasree/Python/tree/main/finals" target="_blank" rel="noopener">Code</a></li>
         </ul>
       </div>
     </section>
